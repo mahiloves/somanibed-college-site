@@ -2,6 +2,7 @@ name: Sync site from preview
 
 on:
   push:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,7 +21,7 @@ jobs:
           for p in index.html about.html courses.html gallery.html contact.html; do
             curl -sf "$BASE/$p" -o "site/$p" || echo "warn: $p"
           done
-          for a in favicon.png favicon-192.png apple-touch-icon.png img/campus.jpg img/chairman.jpg img/logo-crest.png img/principal.jpg img/gallery/01-orientation-5e-lesson-plan.jpg img/gallery/08-chamundi-habba.jpg brochure/IOE-B.Ed-Brochure-2026-27.pdf; do
+          for a in favicon.png favicon-192.png apple-touch-icon.png img/campus.jpg img/chairman.jpg img/logo-crest.png img/principal.jpg img/kuber.jpg img/gallery/01-orientation-5e-lesson-plan.jpg img/gallery/08-chamundi-habba.jpg brochure/IOE-B.Ed-Brochure-2026-27.pdf; do
             curl -sf "$BASE/$a" -o "site/$a" || echo "warn: $a"
           done
       - name: Commit site files
@@ -30,9 +31,6 @@ jobs:
           git rm -r --cached . -q
           git add site
           mv site/* . 2>/dev/null || true
-          git add -A
-          git rm --cached README.md -q 2>/dev/null || true
-          rm -f README.md
           git add -A
           git diff --cached --quiet && echo "no changes" || git commit -q -m "sync site from preview"
           git push
