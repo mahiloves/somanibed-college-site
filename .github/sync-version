@@ -1,0 +1,5 @@
+name: Sync site from preview
+
+on:
+  push:
+  workflow_dispatch:
