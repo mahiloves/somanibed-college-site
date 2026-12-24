@@ -1,0 +1,38 @@
+name: Deploy site
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download site from preview
+        run: |
+          mkdir -p site/img/gallery site/brochure
+          BASE=https://somanibed-preview.surge.sh
+          for p in index.html about.html courses.html gallery.html contact.html; do
+            curl -sf "$BASE/$p" -o "site/$p" || echo "warn: $p"
+          done
+          for a in favicon.png favicon-192.png apple-touch-icon.png img/campus.jpg img/chairman.jpg img/logo-crest.png img/principal.jpg img/gallery/01-orientation-5e-lesson-plan.jpg img/gallery/08-chamundi-habba.jpg brochure/IOE-B.Ed-Brochure-2026-27.pdf; do
+            curl -sf "$BASE/$a" -o "site/$a" || echo "warn: $a"
+          done
+          rm -f site/CNAME
+          ls -la site
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
