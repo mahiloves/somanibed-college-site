@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=8d95c979-80c5-436d-a084-8d19111ef70c
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Institute of Education | Onkarmal Somani College of Education, Mysuru</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="description" content="The Institute of Education Onkarmal Somani College of Education (IOET), Saraswathipuram, Mysuru. Two-Year B.Ed. programme affiliated to the University of Mysuru and recognised by NCTE. Established 1955." />
+
+  <!-- Google Fonts: Poppins, Playfair Display, and Noto Sans Kannada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1B365D',
+              dark: '#122542',
+              deep: '#0E1D34',
+              light: '#244575'
+            },
+            royal: {
+              DEFAULT: '#2B548F',
+              light: '#3A6AB0'
+            },
+            gold: {
+              DEFAULT: '#C8922A',
+              bright: '#D9A234',
+              soft: '#F5E8CE',
+              pale: '#FCF7EC'
+            },
+            surface: '#F4F7FB'
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            kannada: ['Noto Sans Kannada', 'sans-serif']
+          },
+          boxShadow: {
+            pill: '0 8px 24px -6px rgba(27, 54, 93, 0.22)',
+            card: '0 12px 32px -10px rgba(27, 54, 93, 0.12)',
+            hero: '0 20px 44px -12px rgba(27, 54, 93, 0.25)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base smooth scrolling and overflow prevention */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F4F7FB;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Smooth Fade Transition for Views */
+    .view-section {
+      display: none;
+      animation: viewFadeIn 0.35s ease-out forwards;
+    }
+    .view-section.active-view {
+      display: block;
+    }
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Slide Transitions */
+    .hero-slide {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease-in-out, transform 0.9s ease-out;
+      transform: scale(1.03);
+    }
+    .hero-slide.active-slide {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* Ticker Text Animation */
+    .ticker-animate {
+      animation: tickerFade 0.35s ease-out;
+    }
+    @keyframes tickerFade {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dropdown Menu Reveal */
+    .nav-dropdown-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-dropdown.open .nav-dropdown-panel,
+    .nav-dropdown:hover .nav-dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar for Drawer */
+    .drawer-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .drawer-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(200, 146, 42, 0.45);
+      border-radius: 9999px;
+    }
+
+    /* Hide Netlify's injected "Powered by Netlify" badge (free-plan HUD iframe) */
+    #nl-badge-frame, iframe[title="Powered by Netlify"] {
+      display: none !important;
+      visibility: hidden !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style>
+  <!-- JSON-LD structured data for Google Search -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollegeOrUniversity",
+  "name": "The Institute of Education Onkarmal Somani College of Education",
+  "alternateName": "OS College of Education, Mysuru",
+  "url": "https://theinstituteofeducation-mysore.netlify.app/",
+  "logo": "https://theinstituteofeducation-mysore.netlify.app/logo.png",
+  "description": "The Institute of Education Onkarmal Somani College of Education (IOET), Saraswathipuram, Mysuru. Two-Year B.Ed. programme affiliated to the University of Mysuru and recognised by NCTE. Established 1955.",
+  "foundingDate": "1955",
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "The Institute of Education Trust (R.), Mysuru"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Sahukar Channaiah Road, Saraswathipuram",
+    "addressLocality": "Mysuru",
+    "postalCode": "570009",
+    "addressRegion": "Karnataka",
+    "addressCountry": "IN"
+  },
+  "telephone": "+91-821-2543829",
+  "email": "principalioebed@gmail.com",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Academic Programmes",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Course",
+          "name": "Two-Year B.Ed. Programme",
+          "url": "https://theinstituteofeducation-mysore.netlify.app/"
+        }
+      }
+    ]
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "The Institute of Education Onkarmal Somani College of Education",
+  "url": "https://theinstituteofeducation-mysore.netlify.app/",
+  "publisher": {
+    "@type": "CollegeOrUniversity",
+    "name": "The Institute of Education Onkarmal Somani College of Education"
+  },
+  "inLanguage": [
+    "en",
+    "kn"
+  ]
+}
+  </script>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col bg-surface selection:bg-gold/25 selection:text-navy-dark">
+
+  <!-- ======================================================================= -->
+  <!-- 1. TOP UTILITY BAR (Two Pill Badges, Left & Right matching Wireframe)   -->
+  <!-- ======================================================================= -->
+  <div class="w-full pt-3 sm:pt-4 px-3 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-4">
+      <!-- Top-Left Pill: Timing -->
+      <div class="w-full md:w-auto inline-flex items-center justify-center md:justify-start gap-2.5 bg-gradient-to-r from-navy-dark to-navy text-white px-5 py-2.5 rounded-full shadow-pill border border-gold/30 text-xs sm:text-sm font-medium">
+        <span class="flex items-center justify-center w-6 h-6 rounded-full bg-gold/20 text-gold-bright shrink-0">
+          <!-- Clock SVG Icon -->
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+          </svg>
+        </span>
+        <span class="tracking-wide text-center md:text-left">
+          <strong class="text-gold-bright font-semibold">Timing:</strong> Mon - Sat : 9:00 AM - 5:00 PM <span class="text-slate-300 mx-1">|</span> <span class="text-gold-soft">Sun Closed</span>
+        </span>
+      </div>
+
+      <!-- Top-Right Pill: Email and Phone Numbers -->
+      <div class="w-full md:w-auto inline-flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-1.5 bg-gradient-to-r from-navy to-royal text-white px-5 py-2.5 rounded-full shadow-pill border border-gold/30 text-xs sm:text-sm font-medium">
+        <a href="mailto:principalioebed@gmail.com" class="inline-flex items-center gap-2 hover:text-gold-bright transition-colors">
+          <!-- Mail SVG Icon -->
+          <svg class="w-4 h-4 text-gold-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          <span>principalioebed@gmail.com</span>
+        </a>
+        <span class="hidden sm:inline text-gold/50">|</span>
+        <a href="tel:08212543829" class="inline-flex items-center gap-2 hover:text-gold-bright transition-colors">
+          <!-- Phone SVG Icon -->
+          <svg class="w-4 h-4 text-gold-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+          </svg>
+          <span>0821-2543829</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 2. HEADER / COLLEGE BRANDING ROW (Logo Left + 3 Clean Lines Right)      -->
+  <!-- ======================================================================= -->
+  <header class="w-full pt-5 pb-4 px-3 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 md:gap-8 bg-white/80 backdrop-blur-sm rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80">
+        <!-- Left: Rounded-Square College Logo Container -->
+        <div class="relative group shrink-0">
+          <button
+            type="button"
+            onclick="navigateTo('home')"
+            aria-label="The Institute of Education Onkarmal Somani College of Education Home"
+            class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-2xl bg-gradient-to-br from-navy-dark via-navy to-royal p-1.5 shadow-lg border-2 border-gold/70 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]"
+          >
+            <!-- Custom Uploaded Logo Image (hidden until user uploads one) -->
+            <img id="customLogoImg" alt="College Logo" src="img/logo-crest.png" class="w-full h-full object-contain rounded-xl bg-white p-1" />
+
+            <!-- Default Crisp SVG Academic Emblem Crest ("IOET • ESTD 1955") -->
+            <svg id="defaultLogoSvg" viewBox="0 0 140 140" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IOET Academic Emblem">
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F6D78D" />
+                  <stop offset="50%" stop-color="#D9A234" />
+                  <stop offset="100%" stop-color="#A67418" />
+                </linearGradient>
+                <linearGradient id="shieldBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1E3F6E" />
+                  <stop offset="100%" stop-color="#0E1D34" />
+                </linearGradient>
+              </defs>
+              <!-- Outer Gold Crest Ring -->
+              <circle cx="70" cy="70" r="64" fill="url(#shieldBg)" stroke="url(#goldGrad)" stroke-width="3.5" />
+              <circle cx="70" cy="70" r="57" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.85" />
+              <!-- Torch Flame of Knowledge -->
+              <path d="M70 22 C76 31, 80 37, 74 44 C77 41, 79 45, 75 49 C73 51, 67 51, 65 49 C61 45, 63 41, 66 44 C60 37, 64 31, 70 22 Z" fill="url(#goldGrad)" />
+              <rect x="67.5" y="50" width="5" height="14" rx="2" fill="url(#goldGrad)" />
+              <!-- Open Book Motif -->
+              <path d="M36 66 C48 61, 60 63, 70 70 C80 63, 92 61, 104 66 L104 89 C92 84, 80 86, 70 92 C60 86, 48 84, 36 89 Z" fill="#FFFFFF" opacity="0.96" />
+              <path d="M70 70 L70 92" stroke="#1B365D" stroke-width="2" />
+              <path d="M43 72 C51 69, 59 71, 65 75 M43 79 C51 76, 59 78, 65 82 M97 72 C89 69, 81 71, 75 75 M97 79 C89 76, 81 78, 75 82" stroke="#2B548F" stroke-width="1.7" stroke-linecap="round" fill="none" />
+              <!-- Banner Ribbon -->
+              <path d="M26 98 Q70 109 114 98 L109 112 Q70 122 31 112 Z" fill="url(#goldGrad)" />
+              <text x="70" y="110.5" text-anchor="middle" fill="#122542" font-family="Poppins, sans-serif" font-weight="800" font-size="10.2" letter-spacing="0.8">IOET • ESTD 1955</text>
+              <!-- Stars -->
+              <circle cx="38" cy="44" r="2" fill="#F6D78D" />
+              <circle cx="102" cy="44" r="2" fill="#F6D78D" />
+            </svg>
+          </button>
+
+        </div>
+
+        <!-- Right of Logo: 3 Clean Structured Branding Lines -->
+        <div class="flex-1 text-center sm:text-left space-y-1.5">
+          <!-- Line 1: Gold Uppercase Trust Name -->
+          <div class="inline-flex items-center gap-2 bg-gold-pale border border-gold/40 px-3.5 py-1 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <p class="text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.14em] uppercase text-gold">
+              THE INSTITUTE OF EDUCATION TRUST (R.)
+            </p>
+          </div>
+
+          <!-- Line 2: Large Bold Navy College Name + Kannada Subtitle -->
+          <div>
+            <h1 class="font-serif text-xl sm:text-2xl md:text-3xl lg:text-[2.15rem] font-extrabold text-navy tracking-tight leading-tight">
+              THE INSTITUTE OF EDUCATION ONKARMAL SOMANI COLLEGE OF EDUCATION
+            </h1>
+            <p class="mt-1 text-xs sm:text-sm font-medium text-royal flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
+              <span class="font-kannada font-semibold text-navy-light">ಓಂಕರ್ಮಲ್ ಸೋಮಾನಿ ಶಿಕ್ಷಣ ಕಾಲೇಜು</span>
+              <span class="text-gold font-bold">•</span>
+              <span>Affiliated to University of Mysuru</span>
+              <span class="text-gold font-bold">|</span>
+              <span>Recognised by NCTE</span>
+              <span class="text-gold font-bold">|</span>
+              <span class="font-semibold text-navy">Estd. 1955</span>
+            </p>
+          </div>
+
+          <!-- Line 3: Address with Map Pin Icon -->
+          <p class="text-xs sm:text-sm text-slate-600 flex items-center justify-center sm:justify-start gap-1.5 pt-0.5">
+            <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span>Sahukar Channaiah Road, Saraswathipuram, Mysuru - 570009, Karnataka</span>
+          </p>
+        </div>
+
+        <!-- Subtle Accreditation Pill on Desktop -->
+        <div class="hidden xl:flex flex-col items-end gap-2 shrink-0 pl-4 border-l border-slate-200">
+          <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">70+ Years of Legacy</span>
+          <button
+            type="button"
+            onclick="navigateTo('courses', 'admission')"
+            class="inline-flex items-center gap-2 bg-gradient-to-r from-gold to-gold-bright hover:from-navy hover:to-royal text-white font-semibold text-xs px-4 py-2.5 rounded-full shadow-md transition-all duration-300"
+          >
+            <span>B.Ed. Admissions 2026-27</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- 3. MAIN NAVIGATION BAR (Full-Width Rounded Pill in Royal Navy Gradient) -->
+  <!-- ======================================================================= -->
+  <nav class="sticky top-2 z-40 w-full px-3 sm:px-6 lg:px-8 pb-4" aria-label="Main Navigation">
+    <div class="max-w-7xl mx-auto">
+      <div class="bg-gradient-to-r from-navy-dark via-navy to-royal text-white rounded-full px-3 sm:px-5 py-2 sm:py-2.5 shadow-pill border border-white/15 flex items-center justify-between gap-2">
+        <!-- Left Side: Interactive Hamburger Menu Button (Matches Wireframe 3-Bar Icon) -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="hamburgerBtn"
+            onclick="toggleDrawer(true)"
+            aria-label="Open Quick Menu and Photo Customizer"
+            class="flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-gold text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gold-bright shrink-0"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+
+          <!-- Mobile Active Page Label -->
+          <span id="mobileActiveLabel" class="md:hidden text-sm font-semibold tracking-wide text-gold-soft">
+            Home
+          </span>
+        </div>
+
+        <!-- Center / Horizontal Nav Items (Exact Wireframe Order) -->
+        <ul class="hidden md:flex items-center justify-center flex-1 gap-1 lg:gap-3 text-sm lg:text-[15px] font-semibold">
+          <!-- Home -->
+          <li>
+            <button
+              type="button"
+              data-nav="home"
+              onclick="navigateTo('home')"
+              class="nav-link px-5 py-2.5 rounded-full transition-all duration-200 hover:bg-white/15"
+            >
+              Home
+            </button>
+          </li>
+
+          <!-- About us Dropdown -->
+          <li class="relative nav-dropdown" id="dropdownAbout">
+            <button
+              type="button"
+              data-nav="about"
+              onclick="toggleDropdown('dropdownAbout')"
+              class="nav-link inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full transition-all duration-200 hover:bg-white/15"
+            >
+              <span>About us</span>
+              <svg class="w-4 h-4 text-gold-bright transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="nav-dropdown-panel absolute left-0 top-full pt-2.5 w-64 z-50">
+              <div class="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-100 py-2 overflow-hidden">
+                <button type="button" onclick="navigateTo('about', 'college')" class="w-full text-left px-4 py-2.5 text-sm font-medium hover:bg-surface hover:text-navy flex items-center gap-2.5 transition-colors">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span> About College
+                </button>
+                <button type="button" onclick="navigateTo('about', 'principal')" class="w-full text-left px-4 py-2.5 text-sm font-medium hover:bg-surface hover:text-navy flex items-center gap-2.5 transition-colors">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span> Principal's Desk (Dr. Usha R. G.)
+                </button>
+                <button type="button" onclick="navigateTo('about', 'chairman')" class="w-full text-left px-4 py-2.5 text-sm font-medium hover:bg-surface hover:text-navy flex items-center gap-2.5 transition-colors">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span> Chairman's Desk (Dr. M. Puttaswamy)
+                </button>
+                <button type="button" onclick="navigateTo('about', 'management')" class="w-full text-left px-4 py-2.5 text-sm font-medium hover:bg-surface hover:text-navy flex items-center gap-2.5 transition-colors">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span> Trust &amp; Management
+                </button>
+                <button type="button" onclick="navigateTo('about', 'faculties')" class="w-full text-left px-4 py-2.5 text-sm font-medium hover:bg-surface hover:text-navy flex items-center gap-2.5 transition-colors">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span> Faculties Directory
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <!-- Courses Dropdown -->
+          <li class="relative nav-dropdown" id="dropdownCourses">
+            <button
+              type="button"
+              data-nav="courses"
+              onclick="toggleDropdown('dropdownCourses')"
+              class="nav-link inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full transition-all duration-200 hover:bg-white/15"
+            >
+              <span>Courses</span>
+              <svg class="w-4 h-4 text-gold-bright transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="nav-dropdown-panel absolute left-0 top-full pt-2.5 w-72 z-50">
+              <div class="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-100 py-2 overflow-hidden">
+                <button type="button" onclick="navigateTo('courses', 'bed')" class="w-full text-left px-4 py-2.5 text-sm font-medium hover:bg-surface hover:text-navy flex items-center gap-2.5 transition-colors">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span> Two-Year B.Ed. Programme
+                </button>
+                <button type="button" onclick="navigateTo('courses', 'admission')" class="w-full text-left px-4 py-2.5 text-sm font-medium hover:bg-surface hover:text-navy flex items-center gap-2.5 transition-colors">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span> Admission &amp; Eligibility (KEA)
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <!-- Gallery -->
+          <li>
+            <button
+              type="button"
+              data-nav="gallery"
+              onclick="navigateTo('gallery')"
+              class="nav-link px-5 py-2.5 rounded-full transition-all duration-200 hover:bg-white/15"
+            >
+              Gallery
+            </button>
+          </li>
+
+          <!-- Contact -->
+          <li>
+            <button
+              type="button"
+              data-nav="contact"
+              onclick="navigateTo('contact')"
+              class="nav-link px-5 py-2.5 rounded-full transition-all duration-200 hover:bg-white/15"
+            >
+              Contact
+            </button>
+          </li>
+        </ul>
+
+        <!-- Right Quick Action Button inside Nav Pill (Mobile Quick Nav + Desktop Portal Pill) -->
+        <div class="flex items-center gap-2">
+          
+          <button
+            type="button"
+            onclick="navigateTo('contact')"
+            class="md:hidden inline-flex items-center gap-1.5 text-xs font-semibold bg-gold text-white px-4 py-2 rounded-full shadow"
+          >
+            <span>Contact</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT AREA (Multi-View SPA keeping Homepage exact to Wireframe)  -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 w-full px-3 sm:px-6 lg:px-8 pb-14">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: HOMEPAGE (Strictly faithful to the user's wireframe sketch) -->
+      <!-- =================================================================== -->
+      <section id="view-home" class="view-section active-view space-y-7 sm:space-y-9">
+
+        <!-- 4. HERO BANNER IMAGE CAROUSEL (Large Rounded Rectangle: 24px) -->
+        <div class="relative w-full h-[260px] sm:h-[380px] md:h-[450px] lg:h-[500px] rounded-[24px] overflow-hidden shadow-hero border-4 border-white bg-gradient-to-br from-navy-dark via-navy to-royal group">
+          <!-- Slide 1 -->
+          <div class="hero-slide active-slide absolute inset-0" data-slide="0">
+            <img
+              id="heroImg0"
+              src="img/campus.jpg"
+              alt="The Institute of Education Onkarmal Somani College of Education Campus Architecture"
+              onerror="this.src='https://placehold.co/1600x800/1B365D/F5E8CE?text=Onkarmal+Somani+College+of+Education+Campus';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/40 via-navy/10 to-transparent"></div>
+            <div class="absolute bottom-6 sm:bottom-10 left-4 sm:left-8 right-4 sm:right-20 max-w-2xl">
+              <div class="bg-white/10 backdrop-blur-xl border border-white/30 rounded-2xl p-4 sm:p-6 text-white shadow-xl">
+                <span class="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-bright mb-1.5">
+                  The Institute of Education Trust (R.), Mysuru
+                </span>
+                <h2 class="font-serif text-lg sm:text-2xl md:text-3xl font-bold leading-snug">
+                  Shaping Tomorrow's Educators Since 1955
+                </h2>
+                <p class="hidden sm:block text-sm text-slate-200 mt-1.5">
+                  Seven decades of excellence in teacher education, ethical mentorship, and holistic academic development in Mysuru.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="hero-slide absolute inset-0" data-slide="1">
+            <img
+              id="heroImg1"
+              src="img/gallery/01-orientation-5e-lesson-plan.jpg"
+              alt="Orientation and demonstration session at the college"
+              onerror="this.src='https://placehold.co/1600x800/2B548F/FFFFFF?text=NCTE+Recognised+%26+University+of+Mysuru+Affiliated';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/40 via-navy/10 to-transparent"></div>
+            <div class="absolute bottom-6 sm:bottom-10 left-4 sm:left-8 right-4 sm:right-20 max-w-2xl">
+              <div class="bg-white/10 backdrop-blur-xl border border-white/30 rounded-2xl p-4 sm:p-6 text-white shadow-xl">
+                <span class="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-bright mb-1.5">
+                  Academic Excellence &amp; Recognition
+                </span>
+                <h2 class="font-serif text-lg sm:text-2xl md:text-3xl font-bold leading-snug">
+                  NCTE Recognised &amp; Affiliated to University of Mysuru
+                </h2>
+                <p class="hidden sm:block text-sm text-slate-200 mt-1.5">
+                  Structured Two-Year B.Ed. curriculum combining modern ICT laboratories, rich library resources, and guided school internships.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="hero-slide absolute inset-0" data-slide="2">
+            <img
+              id="heroImg2"
+              src="img/gallery/08-chamundi-habba.jpg"
+              alt="Chamundi Habba celebration at the college"
+              onerror="this.src='https://placehold.co/1600x800/122542/D9A234?text=Beyond+the+Curriculum+%E2%80%A2+Holistic+Learning';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/40 via-navy/10 to-transparent"></div>
+            <div class="absolute bottom-6 sm:bottom-10 left-4 sm:left-8 right-4 sm:right-20 max-w-2xl">
+              <div class="bg-white/10 backdrop-blur-xl border border-white/30 rounded-2xl p-4 sm:p-6 text-white shadow-xl">
+                <span class="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-bright mb-1.5">
+                  Vibrant Campus Culture
+                </span>
+                <h2 class="font-serif text-lg sm:text-2xl md:text-3xl font-bold leading-snug">
+                  Beyond the Curriculum: Methodology Clubs &amp; Holistic Learning
+                </h2>
+                <p class="hidden sm:block text-sm text-slate-200 mt-1.5">
+                  Value-added programmes in Vedic Mathematics, Yoga, and Basic Sanskrit nurturing confident, compassionate educators.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Prev / Next Controls -->
+          <button
+            type="button"
+            onclick="changeSlide(-1)"
+            aria-label="Previous Banner Slide"
+            class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-navy-deep/55 hover:bg-gold text-white border border-white/25 backdrop-blur-sm flex items-center justify-center transition-all duration-200 shadow-lg"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            onclick="changeSlide(1)"
+            aria-label="Next Banner Slide"
+            class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-navy-deep/55 hover:bg-gold text-white border border-white/25 backdrop-blur-sm flex items-center justify-center transition-all duration-200 shadow-lg"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+
+          <!-- Slide Indicator Dots -->
+          <div class="absolute bottom-3 sm:bottom-5 right-5 sm:right-8 flex items-center gap-2 z-10">
+            <button type="button" onclick="goToSlide(0)" class="hero-dot w-7 h-2.5 rounded-full bg-gold transition-all" aria-label="Go to slide 1"></button>
+            <button type="button" onclick="goToSlide(1)" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/60 hover:bg-white transition-all" aria-label="Go to slide 2"></button>
+            <button type="button" onclick="goToSlide(2)" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/60 hover:bg-white transition-all" aria-label="Go to slide 3"></button>
+          </div>
+        </div>
+
+        <!-- 5. NEW NOTIFICATION SECTION (Exact Wireframe Pill Heading + Ticker Bar) -->
+        <div class="space-y-3.5">
+          <!-- Left-Aligned Pill Badge Heading: "New Notification" -->
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="inline-flex items-center gap-2.5 bg-gradient-to-r from-navy-dark to-royal text-white px-6 py-2.5 rounded-full shadow-pill border border-gold/40">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-bright opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold-bright"></span>
+              </span>
+              <span class="text-sm sm:text-base font-bold tracking-wide">New Notification</span>
+            </div>
+            <span id="notifCounter" class="text-xs font-semibold text-slate-500 bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-sm">
+              Notice 1 of 4 • Click to view details
+            </span>
+          </div>
+
+          <!-- Full-Width Pill-Shaped Ticker Bar with <<< and >>> Chevrons -->
+          <div class="w-full bg-gradient-to-r from-white via-gold-pale/60 to-white border-2 border-gold/50 rounded-full px-3 sm:px-6 py-2.5 sm:py-3.5 shadow-card flex items-center justify-between gap-2 sm:gap-4">
+            <!-- Left <<< Button -->
+            <button
+              type="button"
+              onclick="cycleNotification(-1)"
+              aria-label="Previous Notification"
+              class="shrink-0 inline-flex items-center justify-center px-3 sm:px-4 py-2 rounded-full bg-navy/10 hover:bg-navy text-navy hover:text-gold-bright font-extrabold text-sm sm:text-base tracking-tighter transition-all duration-200"
+            >
+              &laquo;&lsaquo;
+            </button>
+
+            <!-- Centered Clickable Notification Text -->
+            <button
+              type="button"
+              onclick="openNotificationModal()"
+              class="flex-1 text-center px-2 py-1 rounded-xl hover:bg-navy/5 transition-colors group"
+            >
+              <span id="tickerText" class="ticker-animate inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm md:text-base font-bold text-navy group-hover:text-royal">
+                <span class="bg-gold text-white text-[10px] sm:text-xs font-bold uppercase px-2.5 py-0.5 rounded-full">NEW</span>
+                <span>Admission open 2026-2027 — Apply for 1st Year B.Ed. via KEA Portal</span>
+              </span>
+            </button>
+
+            <!-- Right >>> Button -->
+            <button
+              type="button"
+              onclick="cycleNotification(1)"
+              aria-label="Next Notification"
+              class="shrink-0 inline-flex items-center justify-center px-3 sm:px-4 py-2 rounded-full bg-navy/10 hover:bg-navy text-navy hover:text-gold-bright font-extrabold text-sm sm:text-base tracking-tighter transition-all duration-200"
+            >
+              &rsaquo;&raquo;
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. TWO-COLUMN MAIN CONTENT SECTION (Exact Wireframe Pairing) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start pt-1">
+
+          <!-- LEFT COLUMN: About Us (7 cols on large screens) -->
+          <div class="lg:col-span-7 flex flex-col space-y-4">
+            <!-- Pill Badge Heading: "About us" -->
+            <div>
+              <div class="inline-flex items-center gap-2.5 bg-gradient-to-r from-navy-dark to-royal text-white px-7 py-2.5 rounded-full shadow-pill border border-gold/40">
+                <svg class="w-4 h-4 text-gold-bright" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                </svg>
+                <span class="text-sm sm:text-base font-bold tracking-wide">About us</span>
+              </div>
+            </div>
+
+            <!-- About Us Content Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80 space-y-4">
+              <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-navy">
+                  The Institute of Education Onkarmal Somani College of Education
+                </h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-gold to-gold-bright rounded-full mt-2"></div>
+              </div>
+
+              <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                Established in <strong>1955</strong> under the esteemed umbrella of <strong>The Institute of Education Trust (R.), Mysuru</strong>, The Institute of Education Onkarmal Somani College of Education is affiliated to the <strong>University of Mysuru</strong> and duly recognised by the <strong>National Council for Teacher Education (NCTE)</strong>.
+              </p>
+
+              <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                The college strives always to go beyond the curriculum. The various methodology departments facilitate this purpose through their respective club activities. Our College is always in the preferred list of students aspiring to do B.Ed. This is truly because of our pro-active management who instills enthusiasm in the staff. We indeed are blessed with teaching as well as non-teaching staff who are truly professional.
+              </p>
+
+              <!-- Compact Key Highlights Row -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                <div class="bg-surface rounded-2xl p-3 text-center border border-slate-200/70">
+                  <p class="text-base sm:text-lg font-extrabold text-navy">1955</p>
+                  <p class="text-[11px] font-semibold text-gold uppercase tracking-wider">Established</p>
+                </div>
+                <div class="bg-surface rounded-2xl p-3 text-center border border-slate-200/70">
+                  <p class="text-base sm:text-lg font-extrabold text-navy">NCTE</p>
+                  <p class="text-[11px] font-semibold text-gold uppercase tracking-wider">Recognised</p>
+                </div>
+                <div class="bg-surface rounded-2xl p-3 text-center border border-slate-200/70">
+                  <p class="text-base sm:text-lg font-extrabold text-navy">UoM</p>
+                  <p class="text-[11px] font-semibold text-gold uppercase tracking-wider">University of Mysuru</p>
+                </div>
+                <div class="bg-surface rounded-2xl p-3 text-center border border-slate-200/70">
+                  <p class="text-base sm:text-lg font-extrabold text-navy">2-Year</p>
+                  <p class="text-[11px] font-semibold text-gold uppercase tracking-wider">B.Ed. Programme</p>
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onclick="navigateTo('about', 'college')"
+                  class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold bg-navy hover:bg-royal text-white px-5 py-2.5 rounded-full shadow transition-all"
+                >
+                  <span>Explore Our Legacy</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onclick="navigateTo('about', 'principal')"
+                  class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold bg-gold-pale hover:bg-gold hover:text-white text-navy px-5 py-2.5 rounded-full border border-gold/40 transition-all"
+                >
+                  <span>Principal's Desk</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Chairman Message (5 cols on large screens, positioned cleanly matching wireframe) -->
+          <div class="lg:col-span-5 flex flex-col space-y-4 lg:mt-8">
+            <!-- Pill Badge Heading: "Chairman Message" -->
+            <div>
+              <div class="inline-flex items-center gap-2.5 bg-gradient-to-r from-navy-dark to-royal text-white px-7 py-2.5 rounded-full shadow-pill border border-gold/40">
+                <svg class="w-4 h-4 text-gold-bright" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                </svg>
+                <span class="text-sm sm:text-base font-bold tracking-wide">Chairman Message</span>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Inner Card Layout Matching Wireframe -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 relative overflow-hidden">
+              <!-- Subtle Top Gold Accent Bar -->
+              <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-navy via-gold to-royal"></div>
+
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 pt-2">
+                <!-- Left: Rounded-Square Portrait Photo Frame -->
+                <div class="relative group shrink-0">
+                  <div class="w-36 h-40 sm:w-36 sm:h-44 rounded-2xl overflow-hidden border-2 border-gold/70 shadow-md bg-slate-100">
+                    <img
+                      id="chairmanPhotoHome"
+                      src="img/chairman.jpg"
+                      alt="Dr. M. Puttaswamy - Chairman & Managing Trustee"
+                      onerror="this.src='img/chairman.jpg';"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+
+                <!-- Right: Name, Designation & Message Note -->
+                <div class="flex-1 text-center sm:text-left space-y-2">
+                  <div>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-navy leading-snug">
+                      Dr. M. Puttaswamy
+                    </h3>
+                    <p class="text-xs font-semibold text-gold uppercase tracking-wide mt-0.5">
+                      Chairman &amp; Managing Trustee
+                    </p>
+                    <p class="text-[11px] text-slate-500 font-medium">
+                      The Institute of Education Trust (R.)
+                    </p>
+                  </div>
+
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed italic">
+                    "Their sprightly energy and innovative management have accentuated the educational activities of our College."
+                  </p>
+
+                  <div class="pt-2">
+                    <button
+                      type="button"
+                      onclick="navigateTo('about', 'chairman')"
+                      class="inline-flex items-center gap-1.5 text-xs font-bold text-royal hover:text-gold transition-colors"
+                    >
+                      <span>Read Full Message</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: ABOUT US MULTI-TAB VIEW                                     -->
+      <!-- =================================================================== -->
+      <section id="view-about" class="view-section space-y-6">
+        <!-- Section Header Pill & Sub-tabs -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold bg-gold-pale px-3.5 py-1 rounded-full border border-gold/30 mb-2">
+                About The Institution
+              </span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-navy">
+                Excellence in Teacher Education Since 1955
+              </h2>
+            </div>
+            <button type="button" onclick="navigateTo('home')" class="self-start md:self-center inline-flex items-center gap-1.5 text-xs font-semibold text-navy bg-surface hover:bg-navy hover:text-white px-4 py-2 rounded-full border border-slate-200 transition-colors">
+              &larr; Back to Home
+            </button>
+          </div>
+
+          <!-- Interactive Sub-View Pills -->
+          <div class="flex flex-wrap gap-2 pt-5" id="aboutTabButtons">
+            <button type="button" data-about-tab="college" onclick="switchAboutTab('college')" class="about-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">About College</button>
+            <button type="button" data-about-tab="principal" onclick="switchAboutTab('principal')" class="about-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Principal's Desk</button>
+            <button type="button" data-about-tab="chairman" onclick="switchAboutTab('chairman')" class="about-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Chairman's Desk</button>
+            <button type="button" data-about-tab="management" onclick="switchAboutTab('management')" class="about-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Trust &amp; Management</button>
+            <button type="button" data-about-tab="faculties" onclick="switchAboutTab('faculties')" class="about-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Faculties</button>
+          </div>
+        </div>
+
+        <!-- Sub-tab 1: About College -->
+        <div id="about-panel-college" class="about-panel grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80 space-y-4">
+            <h3 class="font-serif text-2xl font-bold text-navy">The Institute of Education Onkarmal Somani College of Education, Mysuru</h3>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Founded in 1955 under <strong>The Institute of Education Trust (R.)</strong>, The Institute of Education Onkarmal Somani College of Education stands as one of the most respected teacher-training institutions in Karnataka. Located on Sahukar Channaiah Road in Saraswathipuram, Mysuru, the college is affiliated to the <strong>University of Mysuru</strong> and recognised by the <strong>National Council for Teacher Education (NCTE)</strong>.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              The college strives always to go beyond the curriculum. Our various methodology departments — Humanities, Languages, Biological Sciences, Physical Sciences, and Mathematics — enrich trainee teachers through vibrant club activities, workshops, micro-teaching labs, and community outreach initiatives.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div class="p-4 rounded-2xl bg-surface border border-slate-200/70">
+                <h4 class="font-bold text-navy text-sm mb-1">Methodology Clubs &amp; Labs</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">Dedicated Science, Psychology, ICT, and Curriculum Laboratories fostering practical classroom innovation.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-surface border border-slate-200/70">
+                <h4 class="font-bold text-navy text-sm mb-1">Rich Academic Library</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">Extensive collection of educational reference books, NCERT/DSERT guides, academic journals, and digital learning portals.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-4 space-y-5">
+            <div class="bg-gradient-to-br from-navy-dark to-royal text-white rounded-3xl p-6 shadow-pill space-y-4">
+              <h4 class="font-serif text-xl font-bold text-gold-bright">Institutional Pillars</h4>
+              <ul class="space-y-3 text-sm text-slate-100">
+                <li class="flex items-start gap-2.5"><span class="text-gold-bright font-bold">✓</span> Proactive &amp; supportive Trust Management</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold-bright font-bold">✓</span> Highly qualified teaching &amp; non-teaching staff</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold-bright font-bold">✓</span> Strong placement &amp; school internship network</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold-bright font-bold">✓</span> Holistic focus on Yoga, Vedic Maths &amp; Sanskrit</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab 2: Principal's Desk -->
+        <div id="about-panel-principal" class="about-panel hidden bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80">
+          <div class="flex flex-col md:flex-row items-center md:items-start gap-7">
+            <div class="w-44 h-52 rounded-2xl overflow-hidden border-2 border-gold shadow-lg shrink-0 bg-slate-100">
+              <img
+                src="img/principal.jpg"
+                alt="Dr. Usha R. G. - Principal"
+                onerror="this.src='img/principal.jpg';"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="space-y-3">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-gold bg-gold-pale px-3 py-1 rounded-full">Principal's Desk</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Dr. Usha R. G.</h3>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600">M.Sc. (Mathematics), M.Sc. (Physics), M.Ed., KSET, Ph.D.</p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed pt-2">
+                The Institute of Education Onkarmal Somani College of Education started in the year 1955, is the second oldest college in the University of Mysore. It has the privilege of taking shelter under the umbrella of most reputed Trust The Institute of Education Trust (R). The trust was established for the cause of serving the most needy students from poor &amp; socially deprived community.
+              </p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                The college strives always to go beyond the curriculum. The various methodology departments facilitate this purpose through their respective club activities. Our college is always in the preferred list of students aspiring to do B.Ed., and we are blessed with teaching as well as non-teaching staff who are truly professional.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab 3: Chairman's Desk -->
+        <div id="about-panel-chairman" class="about-panel hidden bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80">
+          <div class="flex flex-col md:flex-row items-center md:items-start gap-7">
+            <div class="w-44 h-52 rounded-2xl overflow-hidden border-2 border-gold shadow-lg shrink-0 bg-slate-100">
+              <img
+                id="chairmanPhotoFull"
+                src="img/chairman.jpg"
+                alt="Dr. M. Puttaswamy - Chairman & Managing Trustee"
+                onerror="this.src='img/chairman.jpg';"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="space-y-3">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-gold bg-gold-pale px-3 py-1 rounded-full">Chairman's Desk</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Dr. M. Puttaswamy</h3>
+              <p class="text-sm font-semibold text-royal">Chairman &amp; Managing Trustee, The Institute of Education Trust (R.), Mysuru</p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed pt-2">
+                Chairman and Managing Trustee of The Institute of Education Trust (R.), a trust established for the cause of serving the most needy students from poor &amp; socially deprived communities.
+              </p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                With sprightly energy and innovative management, and with the able support and cooperation of the management and a committed staff, we intend to create newer heights in the field of education.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab 4: Trust & Management -->
+        <div id="about-panel-management" class="about-panel hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Trustee 1 -->
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 text-center space-y-3 hover:-translate-y-1 transition-transform">
+              <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-navy to-royal text-gold-bright flex items-center justify-center font-serif text-2xl font-bold shadow-md border-2 border-gold/60">
+                MP
+              </div>
+              <h3 class="font-serif text-xl font-bold text-navy">Dr. M. Puttaswamy</h3>
+              <p class="text-xs font-bold uppercase tracking-wider text-gold">Chairman &amp; Managing Trustee</p>
+              <p class="text-xs sm:text-sm text-slate-600">Chairman and Managing Trustee of The Institute of Education Trust (R.), which was established to serve the most needy students from poor and socially deprived communities.</p>
+            </div>
+
+            <!-- Trustee 2 -->
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 text-center space-y-3 hover:-translate-y-1 transition-transform">
+              <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-navy to-royal text-gold-bright flex items-center justify-center font-serif text-2xl font-bold shadow-md border-2 border-gold/60">
+                KP
+              </div>
+              <h3 class="font-serif text-xl font-bold text-navy">Mr. Kuber P. Gowda</h3>
+              <p class="text-xs font-bold uppercase tracking-wider text-gold">Secretary &amp; Managing Trustee</p>
+            </div>
+
+            <!-- Trustee 3 -->
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 text-center space-y-3 hover:-translate-y-1 transition-transform">
+              <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-navy to-royal text-gold-bright flex items-center justify-center font-serif text-2xl font-bold shadow-md border-2 border-gold/60">
+                PM
+              </div>
+              <h3 class="font-serif text-xl font-bold text-navy">Smt. Prabha S</h3>
+              <p class="text-xs font-bold uppercase tracking-wider text-gold">Managing Trustee</p>
+            </div>
+
+            <!-- Trustee 4 -->
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 text-center space-y-3 hover:-translate-y-1 transition-transform">
+              <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-navy to-royal text-gold-bright flex items-center justify-center font-serif text-2xl font-bold shadow-md border-2 border-gold/60">
+                GP
+              </div>
+              <h3 class="font-serif text-xl font-bold text-navy">Ms. Geethanjali Puttaswamy</h3>
+              <p class="text-xs font-bold uppercase tracking-wider text-gold">Chief Administrator &amp; Managing Trustee</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab 5: Faculties Directory -->
+        <div id="about-panel-faculties" class="about-panel hidden bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80 space-y-6">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-navy">Dedicated Teaching &amp; Academic Faculty</h3>
+            <p class="text-sm text-slate-600 mt-1">Experienced teacher-educators mentoring prospective teachers across core pedagogy and methodology departments.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="facultyGrid">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: COURSES & ADMISSIONS VIEW                                   -->
+      <!-- =================================================================== -->
+      <section id="view-courses" class="view-section space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold bg-gold-pale px-3.5 py-1 rounded-full border border-gold/30 mb-2">
+                Academic Programmes
+              </span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-navy">
+                Courses, Add-On Certifications &amp; Admissions
+              </h2>
+            </div>
+            <button type="button" onclick="navigateTo('home')" class="self-start md:self-center inline-flex items-center gap-1.5 text-xs font-semibold text-navy bg-surface hover:bg-navy hover:text-white px-4 py-2 rounded-full border border-slate-200 transition-colors">
+              &larr; Back to Home
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-5" id="courseTabButtons">
+            <button type="button" data-course-tab="bed" onclick="switchCourseTab('bed')" class="course-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Two-Year B.Ed. Programme</button>
+            <button type="button" data-course-tab="admission" onclick="switchCourseTab('admission')" class="course-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Admission &amp; Eligibility</button>
+          </div>
+        </div>
+
+        <!-- Course Panel 1: Two-Year B.Ed. -->
+        <div id="course-panel-bed" class="course-panel grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy text-white">4 Semesters (2 Years)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-pale text-navy border border-gold/40">University of Mysuru</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">NCTE Approved</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-navy">Bachelor of Education (B.Ed.)</h3>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Our flagship Two-Year B.Ed. Programme (CBCS pattern, 4 Semesters) blends foundational educational theory with rigorous classroom practice, micro-teaching, ICT integration, and full-term school internships across Mysuru.
+            </p>
+            <div>
+              <h4 class="font-bold text-navy text-sm uppercase tracking-wider mb-3">Pedagogy Specializations Offered</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-4 py-2 rounded-full bg-surface border border-slate-200 text-xs sm:text-sm font-semibold text-navy">History &amp; Kannada</span>
+                <span class="px-4 py-2 rounded-full bg-surface border border-slate-200 text-xs sm:text-sm font-semibold text-navy">History &amp; English</span>
+                <span class="px-4 py-2 rounded-full bg-surface border border-slate-200 text-xs sm:text-sm font-semibold text-navy">History &amp; Geography</span>
+                <span class="px-4 py-2 rounded-full bg-surface border border-slate-200 text-xs sm:text-sm font-semibold text-navy">Physics &amp; Mathematics</span>
+                <span class="px-4 py-2 rounded-full bg-surface border border-slate-200 text-xs sm:text-sm font-semibold text-navy">Mathematics &amp; Chemistry</span>
+                <span class="px-4 py-2 rounded-full bg-surface border border-slate-200 text-xs sm:text-sm font-semibold text-navy">Biology &amp; Chemistry</span>
+                <span class="px-4 py-2 rounded-full bg-surface border border-slate-200 text-xs sm:text-sm font-semibold text-navy">Commerce &amp; English</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-surface border border-slate-200">
+                <h5 class="font-bold text-navy text-sm">Semesters I &amp; II</h5>
+                <p class="text-xs text-slate-600 mt-1">Educational Psychology, Contemporary India &amp; Education, Micro-Teaching Skills, ICT in Education, and Pedagogy Foundations.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-surface border border-slate-200">
+                <h5 class="font-bold text-navy text-sm">Semesters III &amp; IV</h5>
+                <p class="text-xs text-slate-600 mt-1">Intensive School Internship, Action Research Project, Inclusive Education, Assessment for Learning, and Community Engagement.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-4 bg-gradient-to-br from-navy-dark to-royal text-white rounded-3xl p-6 sm:p-7 shadow-pill flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <h4 class="font-serif text-xl font-bold text-gold-bright">Admissions Open 2026-27</h4>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Eligible graduates and postgraduates can apply for the 1st Year B.Ed. Programme through the Karnataka Examinations Authority (KEA) portal or contact the college office for guidance.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <button type="button" onclick="navigateTo('courses', 'admission')" class="w-full py-3 rounded-full bg-gold hover:bg-gold-bright text-navy-dark font-bold text-sm shadow-lg transition-colors">
+                View Admission Process
+              </button>
+              <button type="button" onclick="navigateTo('contact')" class="w-full py-3 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/20 transition-colors">
+                Enquire Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course Panel 3: Admission & Eligibility -->
+        <div id="course-panel-admission" class="course-panel hidden bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-3">
+              <h3 class="font-serif text-xl font-bold text-navy">Eligibility Criteria (B.Ed. 2026-27)</h3>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li><span class="text-gold font-bold">•</span> Candidates with at least <strong>50% marks</strong> in B.A. / B.Sc. / B.Com. (10+2+3 pattern) or a Master's Degree from a recognised university.</li>
+                <li><span class="text-gold font-bold">•</span> B.E. / B.Tech. graduates with Science and Mathematics specialisation need at least <strong>55% marks</strong> (10+2+4 pattern).</li>
+                <li><span class="text-gold font-bold">•</span> Relaxation of 5% for SC/ST/Cat-I/PwD candidates (45% for B.A./B.Sc./B.Com./Master's Degree; 50% for B.E./B.Tech.) as per Government of Karnataka and NCTE norms.</li>
+                <li><span class="text-gold font-bold">•</span> Government-quota B.Ed. admission (online application, counselling and seat allotment) is conducted by the Karnataka Examinations Authority (<strong>KEA</strong>); Management Quota admission is through the college office.</li>
+              </ul>
+            </div>
+            <div class="space-y-3 bg-surface p-5 rounded-2xl border border-slate-200">
+              <h3 class="font-serif text-xl font-bold text-navy">Documents Required at Admission</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li>1. SSLC &amp; PUC Marks Cards (Originals + 2 Copies)</li>
+                <li>2. Degree All-Semester Marks Cards &amp; Provisional/Convocation Certificate</li>
+                <li>3. Transfer Certificate (TC) &amp; Study/Character Certificate</li>
+                <li>4. Caste &amp; Income Certificate (if applicable) &amp; Aadhaar Card</li>
+                <li>5. KEA Application Acknowledgement, Claim/Verification Slip, Seat Allotment/Confirmation Slip &amp; 4 Passport Photos</li>
+              </ul>
+              <div class="pt-3 flex flex-col sm:flex-row sm:items-center gap-3">
+                <a href="https://cetonline.karnataka.gov.in/kea/" target="_blank" rel="noopener noreferrer" class="w-full sm:flex-1 inline-flex items-center justify-center gap-1.5 bg-navy hover:bg-royal text-white text-xs font-bold px-4 py-2.5 rounded-full shadow transition-colors">
+                  Visit KEA Portal &nearr;
+                </a>
+                <a href="brochure/IOE-B.Ed-Brochure-2026-27.pdf" target="_blank" rel="noopener noreferrer" class="w-full sm:flex-1 inline-flex items-center justify-center gap-1.5 bg-surface hover:bg-slate-200 text-navy text-xs font-bold px-4 py-2.5 rounded-full border border-slate-200 shadow-sm transition-colors">
+                  B.Ed. Brochure (PDF) &nearr;
+                </a>
+                <button type="button" onclick="navigateTo('contact')" class="w-full sm:flex-1 inline-flex items-center justify-center gap-1.5 bg-gold hover:bg-gold-bright text-navy-dark text-xs font-bold px-4 py-2.5 rounded-full shadow transition-colors">
+                  Admission Helpdesk
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 4: PHOTO GALLERY VIEW WITH LIGHTBOX                            -->
+      <!-- =================================================================== -->
+      <section id="view-gallery" class="view-section space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold bg-gold-pale px-3.5 py-1 rounded-full border border-gold/30 mb-2">
+                Campus Life &amp; Moments
+              </span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-navy">
+                College Photo Gallery
+              </h2>
+            </div>
+            <button type="button" onclick="navigateTo('home')" class="self-start md:self-center inline-flex items-center gap-1.5 text-xs font-semibold text-navy bg-surface hover:bg-navy hover:text-white px-4 py-2 rounded-full border border-slate-200 transition-colors">
+              &larr; Back to Home
+            </button>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2 pt-5" id="galleryFilters">
+            <button type="button" data-filter="all" onclick="filterGallery('all')" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">All Photos</button>
+            <button type="button" data-filter="classroom" onclick="filterGallery('classroom')" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Classroom &amp; Workshops</button>
+            <button type="button" data-filter="cultural" onclick="filterGallery('cultural')" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Cultural &amp; Events</button>
+          </div>
+        </div>
+
+        <!-- Gallery Responsive Grid -->
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 5: CONTACT US VIEW                                             -->
+      <!-- =================================================================== -->
+      <section id="view-contact" class="view-section space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold bg-gold-pale px-3.5 py-1 rounded-full border border-gold/30 mb-2">
+              Get In Touch
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-navy">
+              Contact The Institute of Education Onkarmal Somani College of Education
+            </h2>
+          </div>
+          <button type="button" onclick="navigateTo('home')" class="self-start md:self-center inline-flex items-center gap-1.5 text-xs font-semibold text-navy bg-surface hover:bg-navy hover:text-white px-4 py-2 rounded-full border border-slate-200 transition-colors">
+            &larr; Back to Home
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Contact Info & Mysuru Location Card -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-gradient-to-br from-navy-dark via-navy to-royal text-white rounded-3xl p-6 sm:p-7 shadow-pill space-y-5">
+              <h3 class="font-serif text-xl font-bold text-gold-bright">Campus Office Details</h3>
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-full bg-white/10 text-gold-bright flex items-center justify-center shrink-0">📍</span>
+                  <div>
+                    <p class="font-semibold text-gold-soft text-xs uppercase tracking-wider">Address</p>
+                    <p class="text-slate-100 mt-0.5">Sahukar Channaiah Road, Saraswathipuram, Mysuru - 570009, Karnataka</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-full bg-white/10 text-gold-bright flex items-center justify-center shrink-0">📞</span>
+                  <div>
+                    <p class="font-semibold text-gold-soft text-xs uppercase tracking-wider">Phone Numbers</p>
+                    <p class="text-slate-100 mt-0.5">0821-2543829</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-full bg-white/10 text-gold-bright flex items-center justify-center shrink-0">✉️</span>
+                  <div>
+                    <p class="font-semibold text-gold-soft text-xs uppercase tracking-wider">Email Address</p>
+                    <p class="text-slate-100 mt-0.5">principalioebed@gmail.com</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-full bg-white/10 text-gold-bright flex items-center justify-center shrink-0">🕒</span>
+                  <div>
+                    <p class="font-semibold text-gold-soft text-xs uppercase tracking-wider">Office Timing</p>
+                    <p class="text-slate-100 mt-0.5">Monday - Saturday : 9:00 AM - 5:00 PM (Sunday Closed)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Styled Mysuru Location Card -->
+            <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80 space-y-3">
+              <div class="relative rounded-2xl overflow-hidden h-44 bg-gradient-to-br from-navy/10 via-royal/10 to-gold/15 border border-slate-200 flex flex-col items-center justify-center text-center p-4">
+                <div class="w-12 h-12 rounded-full bg-navy text-gold-bright flex items-center justify-center shadow-lg mb-2">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                </div>
+                <p class="font-bold text-navy text-sm">Saraswathipuram, Mysuru - 570009</p>
+                <p class="text-xs text-slate-600 mt-0.5">Sahukar Channaiah Road, Saraswathipuram</p>
+                <a
+                  href="https://maps.google.com/?q=Onkarmal+Somani+College+of+Education+Saraswathipuram+Mysuru"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-3 inline-flex items-center gap-1.5 bg-navy hover:bg-gold text-white text-xs font-semibold px-4 py-2 rounded-full shadow transition-colors"
+                >
+                  Open in Google Maps &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Admission / General Inquiry Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80">
+            <h3 class="font-serif text-2xl font-bold text-navy">Send an Admission / Academic Enquiry</h3>
+            <p class="text-sm text-slate-600 mt-1 mb-6">Fill in your details below and our college administrative office will get back to you promptly.</p>
+
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inqName" class="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">Full Name *</label>
+                  <input id="inqName" type="text" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold" />
+                </div>
+                <div>
+                  <label for="inqPhone" class="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">Mobile Number *</label>
+                  <input id="inqPhone" type="tel" required placeholder="e.g. 9876543210" class="w-full px-4 py-3 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inqEmail" class="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">Email Address *</label>
+                  <input id="inqEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold" />
+                </div>
+                <div>
+                  <label for="inqTopic" class="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">Enquiry Subject</label>
+                  <select id="inqTopic" class="w-full px-4 py-3 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold">
+                    <option value="B.Ed. Admission 2026-27">B.Ed. Admission 2026-27</option>
+                    <option value="Campus Visit & Documents">Campus Visit &amp; Documents</option>
+                    <option value="General Enquiry">General Enquiry</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="inqMessage" class="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">Message *</label>
+                <textarea id="inqMessage" rows="4" required placeholder="Write your question regarding degree eligibility, KEA counselling, or courses..." class="w-full px-4 py-3 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold"></textarea>
+              </div>
+              <button type="submit" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-navy-dark to-royal hover:from-gold hover:to-gold-bright text-white font-bold text-sm px-8 py-3.5 rounded-full shadow-pill transition-all duration-300">
+                <span>Submit Enquiry</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- 8. FOOTER SECTION (Exact 3-Column Wireframe Layout)                     -->
+  <!-- ======================================================================= -->
+  <footer class="w-full bg-gradient-to-b from-[#162C4E] to-[#0E1D34] text-slate-200 border-t-4 border-gold mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 items-start">
+
+        <!-- LEFT COLUMN: Our Vision -->
+        <div class="space-y-3 text-center md:text-left">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-gold-bright"></span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-white tracking-wide">Our Vision</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            To ensure a conducive environment and necessary inputs to the prospective teachers that result in the development of research mindedness and acquisition of professional teaching competencies.
+          </p>
+        </div>
+
+        <!-- MIDDLE COLUMN: Our Mission + Our Motto Directly Below -->
+        <div class="space-y-5 text-center md:text-left md:border-x md:border-white/10 md:px-8">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold-bright"></span>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-white tracking-wide">Our Mission</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              To prepare dedicated, ethical, and innovative educators through holistic training, methodology club activities, and value-based education.
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 space-y-2">
+            <div class="inline-flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold-bright"></span>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-gold-bright tracking-wide">Our Motto</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-gold-soft italic font-medium leading-relaxed">
+              "Our motto is to be the change that we desire to bring."
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Follow us + Authentic Branded Social Icons (YouTube, Facebook, Instagram, X) -->
+        <div class="flex flex-col items-center md:items-center justify-center space-y-4">
+          <h3 class="font-serif text-2xl sm:text-[1.7rem] font-bold text-white tracking-wide">
+            Follow us
+          </h3>
+          <div class="flex items-center justify-center gap-3.5">
+            <!-- YouTube (Red) -->
+            <a
+              href="https://youtube.com/@onkarmalsomanib.edcollege1955?si=nk-vcO-akqgXA0vk"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              class="w-12 h-12 rounded-2xl bg-[#FF0000] hover:-translate-y-1.5 hover:shadow-lg hover:shadow-red-600/40 text-white flex items-center justify-center transition-all duration-200"
+            >
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+
+            <!-- Facebook (Blue) -->
+            <a
+              href="https://www.facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              class="w-12 h-12 rounded-2xl bg-[#1877F2] hover:-translate-y-1.5 hover:shadow-lg hover:shadow-blue-600/40 text-white flex items-center justify-center transition-all duration-200"
+            >
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+
+            <!-- Instagram (Authentic Gradient) -->
+            <a
+              href="https://www.instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);"
+              class="w-12 h-12 rounded-2xl hover:-translate-y-1.5 hover:shadow-lg hover:shadow-pink-500/40 text-white flex items-center justify-center transition-all duration-200"
+            >
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+
+            <!-- X / Twitter (Black) -->
+            <a
+              href="https://x.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+              class="w-12 h-12 rounded-2xl bg-black border border-white/20 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-black/50 text-white flex items-center justify-center transition-all duration-200"
+            >
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+          </div>
+          <p class="text-[11px] text-slate-400 text-center">
+            Stay connected with campus announcements, events &amp; academic updates.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Thin Copyright Bar -->
+    <div class="bg-[#0A1527] border-t border-white/10 py-3.5 px-4 text-center">
+      <p class="text-xs text-slate-400">
+        &copy; 2026 The Institute of Education Trust (R.) — The Institute of Education Onkarmal Somani College of Education, Mysuru. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- SLIDE-OUT HAMBURGER DRAWER (Quick Navigation + KEA Portal + Photo Customizer)-->
+  <!-- ======================================================================= -->
+  <div id="drawerOverlay" onclick="toggleDrawer(false)" class="fixed inset-0 bg-navy-deep/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="sideDrawer" class="fixed top-0 left-0 h-full w-[86vw] max-w-sm bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="bg-gradient-to-r from-navy-dark to-royal text-white p-5 flex items-center justify-between">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-gold-bright">IOET • Mysuru</p>
+        <h2 class="font-serif text-lg font-bold">Quick Navigation</h2>
+      </div>
+      <button type="button" onclick="toggleDrawer(false)" aria-label="Close Menu" class="w-9 h-9 rounded-full bg-white/15 hover:bg-gold flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto drawer-scroll p-5 space-y-6">
+      <!-- Primary Navigation Links -->
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2">Website Pages</p>
+        <button type="button" onclick="navigateTo('home'); toggleDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-semibold text-sm text-navy hover:bg-surface flex items-center justify-between">
+          <span>Home</span><span class="text-gold">&rsaquo;</span>
+        </button>
+        <button type="button" onclick="navigateTo('about', 'college'); toggleDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-semibold text-sm text-navy hover:bg-surface flex items-center justify-between">
+          <span>About College</span><span class="text-gold">&rsaquo;</span>
+        </button>
+        <button type="button" onclick="navigateTo('about', 'principal'); toggleDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-700 hover:bg-surface pl-7">
+          • Principal's Desk (Dr. Usha R. G.)
+        </button>
+        <button type="button" onclick="navigateTo('about', 'chairman'); toggleDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-700 hover:bg-surface pl-7">
+          • Chairman's Desk (Dr. M. Puttaswamy)
+        </button>
+        <button type="button" onclick="navigateTo('about', 'management'); toggleDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-700 hover:bg-surface pl-7">
+          • Trust &amp; Management
+        </button>
+        <button type="button" onclick="navigateTo('about', 'faculties'); toggleDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-700 hover:bg-surface pl-7">
+          • Faculties Directory
+        </button>
+        <button type="button" onclick="navigateTo('courses', 'bed'); toggleDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-semibold text-sm text-navy hover:bg-surface flex items-center justify-between">
+          <span>Courses &amp; Add-ons</span><span class="text-gold">&rsaquo;</span>
+        </button>
+        <button type="button" onclick="navigateTo('gallery'); toggleDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-semibold text-sm text-navy hover:bg-surface flex items-center justify-between">
+          <span>Photo Gallery</span><span class="text-gold">&rsaquo;</span>
+        </button>
+        <button type="button" onclick="navigateTo('contact'); toggleDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-semibold text-sm text-navy hover:bg-surface flex items-center justify-between">
+          <span>Contact Us</span><span class="text-gold">&rsaquo;</span>
+        </button>
+      </div>
+
+      <!-- UUCMS & Brochure Highlights Card -->
+      <div class="bg-surface rounded-2xl p-4 border border-slate-200 space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-gold">Student Quick Links</p>
+        <a href="https://cetonline.karnataka.gov.in/kea/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-navy hover:bg-royal text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors">
+          <span>KEA Admission Portal</span>
+          <span>&nearr;</span>
+        </a>
+        <div class="text-xs text-slate-600 space-y-1 pt-1">
+          <p class="font-bold text-navy">Brochure Highlights:</p>
+          <p>• Est. 1955 | Affiliated to University of Mysuru</p>
+          <p>• Two-Year B.Ed. (NCTE Recognised)</p>
+          <p>• Add-on: Vedic Maths, Yoga, Basic Sanskrit</p>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+      <!-- ======================================================================= -->
+  <!-- NOTIFICATION DETAIL MODAL                                               -->
+  <!-- ======================================================================= -->
+  <div id="notifModal" class="fixed inset-0 bg-navy-deep/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-[viewFadeIn_0.25s_ease-out]">
+      <div class="bg-gradient-to-r from-navy-dark to-royal text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="bg-gold text-navy-dark text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Official Notice</span>
+          <span id="modalNotifDate" class="text-xs text-gold-soft font-medium">2026-2027</span>
+        </div>
+        <button type="button" onclick="closeNotificationModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-gold flex items-center justify-center text-white">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <h3 id="modalNotifTitle" class="font-serif text-xl font-bold text-navy"></h3>
+        <p id="modalNotifBody" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="button" id="modalNotifAction" class="px-5 py-2.5 rounded-full bg-navy hover:bg-royal text-white text-xs font-bold shadow transition-colors">
+            View Details
+          </button>
+          <button type="button" onclick="closeNotificationModal()" class="px-5 py-2.5 rounded-full bg-surface hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- GALLERY LIGHTBOX MODAL                                                  -->
+  <!-- ======================================================================= -->
+  <div id="lightboxModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <button type="button" onclick="closeLightbox()" aria-label="Close Lightbox" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-gold text-white text-xl flex items-center justify-center">✕</button>
+    <button type="button" onclick="stepLightbox(-1)" aria-label="Previous Photo" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-gold text-white text-xl flex items-center justify-center">&lsaquo;</button>
+    <div class="max-w-4xl w-full flex flex-col items-center space-y-3">
+      <img id="lightboxImg" src="" alt="Gallery Preview" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl border-2 border-white/20 object-contain" />
+      <div class="text-center text-white">
+        <p id="lightboxTitle" class="font-serif text-lg font-bold"></p>
+        <p id="lightboxCat" class="text-xs uppercase tracking-widest text-gold-bright mt-0.5"></p>
+      </div>
+    </div>
+    <button type="button" onclick="stepLightbox(1)" aria-label="Next Photo" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-gold text-white text-xl flex items-center justify-center">&rsaquo;</button>
+  </div>
+
+  <!-- ======================================================================= -->
+    <!-- ======================================================================= -->
+  <!-- TOAST NOTIFICATION BANNER (No browser alert() ever used)                -->
+  <!-- ======================================================================= -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy-dark text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold/50 flex items-center gap-3">
+    <span class="w-7 h-7 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">✓</span>
+    <p id="toastMessage" class="text-xs sm:text-sm font-medium"></p>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT LOGIC: Routing, Carousel, Notifications, Gallery & Uploads   -->
+  <!-- ======================================================================= -->
+  <script>
+    /* -----------------------------------------------------------------------
+     * 1. DATA DEFINITIONS (Notifications, Faculty, Gallery)
+     * ----------------------------------------------------------------------- */
+    const notifications = [
+      {
+        badge: 'NEW',
+        date: 'Academic Year 2026-2027',
+        short: 'Admission open 2026-2027 — Apply for 1st Year B.Ed. via KEA Portal',
+        title: 'B.Ed. Admissions Open for 2026-2027 Academic Year',
+        body: 'Applications are invited from eligible Graduates and Postgraduates for the Two-Year B.Ed. Programme affiliated to University of Mysuru and recognised by NCTE. Candidates must register through the Karnataka Examinations Authority (KEA) portal and contact the college office (0821-2543829) for document verification and counselling guidance.',
+        actionLabel: 'Check Eligibility & KEA Steps',
+        actionTarget: () => navigateTo('courses', 'admission')
+      },
+      {
+        badge: 'COURSE',
+        date: 'Two-Year CBCS Pattern',
+        short: 'Two-Year B.Ed. Programme — Method pairs in Languages, Social Science, Science, Maths & Commerce',
+        title: 'Two-Year B.Ed. Programme Structure & Internships',
+        body: 'Our 4-semester B.Ed. programme integrates core educational foundations, micro-teaching labs, ICT workshops, methodology club activities, and guided school internships across Mysuru.',
+        actionLabel: 'Explore B.Ed. Curriculum',
+        actionTarget: () => navigateTo('courses', 'bed')
+      },
+      {
+        badge: 'EVENT',
+        date: 'Campus Calendar 2026',
+        short: 'Annual Academic Seminar, Methodology Club Exhibitions & Cultural Talent Fest Highlights',
+        title: 'Annual Academic & Cultural Celebrations at Campus',
+        body: 'Methodology clubs across Languages, Humanities, Science, and Mathematics host annual seminars, teaching-aid exhibitions, National Education Day talks, Yoga Day sessions, and student talent festivals.',
+        actionLabel: 'Browse Campus Gallery',
+        actionTarget: () => navigateTo('gallery')
+      }
+    ];
+
+    const facultyMembers = [
+      { name: 'Dr. Usha R. G.', role: 'Principal / Assistant Professor', dept: 'M.Sc. (Maths), M.Sc. (Phy), M.Ed., KSET, Ph.D', initials: 'UR' },
+      { name: 'Sri. Sanjay Bagadekar', role: 'Assistant Professor', dept: '', initials: 'SB' },
+      { name: 'Dr. Vinutha M.', role: 'Assistant Professor', dept: '', initials: 'VM' },
+      { name: 'Rajeev Sharma M.', role: 'Assistant Professor', dept: '', initials: 'RS' },
+      { name: 'Raghavi H B', role: 'Assistant Professor', dept: '', initials: 'RH' },
+      { name: 'Sri. P. S. Girisha', role: 'Technician', dept: '', initials: 'PG' },
+      { name: 'Sreenivasa Murthy K. A.', role: 'Accountant', dept: '', initials: 'SM' },
+      { name: 'Sri. T. D. Gangadharaiah', role: 'Library Clerk', dept: '', initials: 'TG' },
+      { name: 'Smt. Vani R. S.', role: 'Library Assistant', dept: '', initials: 'VR' },
+      { name: 'Sahana P', role: 'Support Staff', dept: '', initials: 'SP' },
+      { name: 'S. Murugan', role: 'Sweeper', dept: '', initials: 'MU' }
+    ];
+
+    const galleryPhotos = [
+      {
+        title: "Induction Program · 19 January 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/26-induction-program.jpg'
+      },
+      {
+        title: "Orientation on College Library · 19 January 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom &amp; Workshops',
+        url: 'img/gallery/27-orientation-on-college-library.jpg'
+      },
+      {
+        title: "Orientation by Seniors · 20 January 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom &amp; Workshops',
+        url: 'img/gallery/29-orientation-by-seniors.jpg'
+      },
+      {
+        title: "Orientation by Alumni · 21 January 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom &amp; Workshops',
+        url: 'img/gallery/28-orientation-by-alumni.jpg'
+      },
+      {
+        title: "Orientation by School Teachers · 21 January 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom &amp; Workshops',
+        url: 'img/gallery/30-orientation-by-school-teachers.jpg'
+      },
+      {
+        title: "Visit to AIISH · 22 January 2026 · Photo 1",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/31-visit-to-aiish.jpg'
+      },
+      {
+        title: "Visit to AIISH · 22 January 2026 · Photo 2",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/32-visit-to-aiish.jpg'
+      },
+      {
+        title: "Nethaji & Vivekananda Jayanthi · 23 January 2026 · Photo 1",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/33-nethaji-and-vivekananda-jayanthi.jpg'
+      },
+      {
+        title: "Nethaji & Vivekananda Jayanthi · 23 January 2026 · Photo 2",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/34-nethaji-and-vivekananda-jayanthi.jpg'
+      },
+      {
+        title: "Sankranthi Sadagara · 24 January 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/35-sankranthi-sadagara.jpg'
+      },
+      {
+        title: "Republic Day · 26 January 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/36-republic-day.jpg'
+      },
+      {
+        title: "Convocation Day · 05 February 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/37-convocation-day.jpg'
+      },
+      {
+        title: "Inauguration of Activities · 10 February 2026 · Photo 1",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/38-inauguration-of-activities.jpg'
+      },
+      {
+        title: "Inauguration of Activities · 10 February 2026 · Photo 2",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/39-inauguration-of-activities.jpg'
+      },
+      {
+        title: "Vimukthi by Department of Police · 11 February 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/40-vimukthi-by-department-of-police.jpg'
+      },
+      {
+        title: "Freshers Party · 18 February 2026 · Photo 1",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/41-freshers-party.jpg'
+      },
+      {
+        title: "Freshers Party · 18 February 2026 · Photo 2",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/42-freshers-party.jpg'
+      },
+      {
+        title: "International Mother Tongue Day · 21 February 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/43-international-mother-tongue-day.jpg'
+      },
+      {
+        title: "Science Day · 28 February 2026 · Photo 1",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/44-science-day.jpg'
+      },
+      {
+        title: "Science Day · 28 February 2026 · Photo 2",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/45-science-day.jpg'
+      },
+      {
+        title: "Science Day · 28 February 2026 · Photo 3",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/46-science-day.jpg'
+      },
+      {
+        title: "Science Day · 28 February 2026 · Photo 4",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/47-science-day.jpg'
+      },
+      {
+        title: "PC PNDT Act Awareness Program · 09 March 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom &amp; Workshops',
+        url: 'img/gallery/48-pc-pndt-act-awareness-program.jpg'
+      },
+      {
+        title: "International Women's Day · 14 March 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/49-international-womens-day.jpg'
+      },
+      {
+        title: "Kidney Day · 16 March 2026 · Photo 1",
+        category: 'classroom',
+        categoryLabel: 'Classroom &amp; Workshops',
+        url: 'img/gallery/50-kidney-day.jpg'
+      },
+      {
+        title: "Kidney Day · 16 March 2026 · Photo 2",
+        category: 'classroom',
+        categoryLabel: 'Classroom &amp; Workshops',
+        url: 'img/gallery/51-kidney-day.jpg'
+      },
+      {
+        title: "Career Awareness Program @ DIET · 26 March 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom &amp; Workshops',
+        url: 'img/gallery/52-career-awareness-program-at-diet.jpg'
+      },
+      {
+        title: "Mahaveera & Shivakumara Swamy Jayanthi · 01 April 2026 · Photo 1",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/53-mahaveera-and-shivakumara-swamy-jayanthi.jpg'
+      },
+      {
+        title: "Mahaveera & Shivakumara Swamy Jayanthi · 01 April 2026 · Photo 2",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/54-mahaveera-and-shivakumara-swamy-jayanthi.jpg'
+      },
+      {
+        title: "Baba Jagajeevan Rao Jayanthi · 07 April 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/55-baba-jagajeevan-rao-jayanthi.jpg'
+      },
+      {
+        title: "Cyber Crime Prevention · 10 April 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom &amp; Workshops',
+        url: 'img/gallery/56-cyber-crime-prevention.jpg'
+      },
+      {
+        title: "Ambedkar Jayanthi · 16 April 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/57-ambedkar-jayanthi.jpg'
+      },
+      {
+        title: "Environmental Awareness Program · 18 April 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom &amp; Workshops',
+        url: 'img/gallery/58-environmental-awareness-program.jpg'
+      },
+      {
+        title: "Basavanna, Ramanujacharya & Shankaracharya Jayanthi · 24 April 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/59-basavanna-ramanujacharya-and-shankaracharya-jayanthi.jpg'
+      },
+      {
+        title: "Somani Kalasambrama · 05 May 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/60-somani-kalasambrama.jpg'
+      },
+      {
+        title: "Community Living Camp · 14 and 15 May 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural &amp; Events',
+        url: 'img/gallery/61-community-living-camp.jpg'
+      },
+      {
+        title: "Orientation on 5E Lesson Plan · 01 July 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/01-orientation-5e-lesson-plan.jpg'
+      },
+      {
+        title: "Internship (Practice Teaching) Flag Off · 09 July 2026 · Photo 1",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/02-internship-flag-off-01.jpg'
+      },
+      {
+        title: "Internship (Practice Teaching) Flag Off · 09 July 2026 · Photo 2",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/02-internship-flag-off-02.jpg'
+      },
+      {
+        title: "Internship (Practice Teaching) Flag Off · 09 July 2026 · Photo 3",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/02-internship-flag-off-03.jpg'
+      },
+      {
+        title: "Internship (Practice Teaching) Flag Off · 09 July 2026 · Photo 4",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/02-internship-flag-off-04.jpg'
+      },
+      {
+        title: "Competitive Exams Coaching · 13 July 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/03-competitive-exams-coaching.jpg'
+      },
+      {
+        title: "Special Lecture on Dr. B. R. Ambedkar · 16 July 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/04-lecture-ambedkar.jpg'
+      },
+      {
+        title: "Pixels to Pocket: Future of Banking · 20 July 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/05-pixels-to-pocket-banking.jpg'
+      },
+      {
+        title: "Special Lecture on Computer Fundamentals · 28 July 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/06-lecture-computer-fundamentals.jpg'
+      },
+      {
+        title: "Workshop on Personality Development · 29 July 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/07-workshop-personality-development.jpg'
+      },
+      {
+        title: "Chamundi Habba · 31 July 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/08-chamundi-habba.jpg'
+      },
+      {
+        title: "Special Lecture on Basic Science · 03 August 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/09-lecture-basic-science.jpg'
+      },
+      {
+        title: "Special Lecture on Value Education by Dr. Yamuna C · 05 August 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/10-lecture-value-education.jpg'
+      },
+      {
+        title: "Special Lecture on Computer Fundamentals by Smt. Rajeshwari M · 13 August 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/12-lecture-computer-fundamentals-rajeshwari.jpg'
+      },
+      {
+        title: "Independence Day Celebration · 15 August 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/13-independence-day.jpg'
+      },
+      {
+        title: "Teachers’ Day Celebration · 05 September 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/15-teachers-day.jpg'
+      },
+      {
+        title: "Library Day · 12 September 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/16-library-day.jpg'
+      },
+      {
+        title: "Special Lecture on Science & Technology · 17 September 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/17-lecture-science-technology.jpg'
+      },
+      {
+        title: "Special Lecture on Management of Animals in Captivity · 17 September 2026",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/18-lecture-animals-captivity.jpg'
+      },
+      {
+        title: "Ganesha Chathurthi · 23 September 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/23-ganesha-chathurthi.jpg'
+      },
+      {
+        title: "School Visits by First-Year Student Teachers · 17 Aug to 30 Sep 2026 · Photo 1",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/14-school-visit-01.jpg'
+      },
+      {
+        title: "School Visits by First-Year Student Teachers · 17 Aug to 30 Sep 2026 · Photo 2",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/14-school-visit-02.jpg'
+      },
+      {
+        title: "School Visits by First-Year Student Teachers · 17 Aug to 30 Sep 2026 · Photo 3",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/14-school-visit-03.jpg'
+      },
+      {
+        title: "School Visits by First-Year Student Teachers · 17 Aug to 30 Sep 2026 · Photo 4",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/14-school-visit-04.jpg'
+      },
+      {
+        title: "School Visits by First-Year Student Teachers · 17 Aug to 30 Sep 2026 · Photo 5",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/14-school-visit-05.jpg'
+      },
+      {
+        title: "School Visits by First-Year Student Teachers · 17 Aug to 30 Sep 2026 · Photo 6",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/14-school-visit-06.jpg'
+      },
+      {
+        title: "School Visits by First-Year Student Teachers · 17 Aug to 30 Sep 2026 · Photo 7",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/14-school-visit-07.jpg'
+      },
+      {
+        title: "School Visits by First-Year Student Teachers · 17 Aug to 30 Sep 2026 · Photo 8",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/14-school-visit-08.jpg'
+      },
+      {
+        title: "School Visits by First-Year Student Teachers · 17 Aug to 30 Sep 2026 · Photo 9",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/14-school-visit-09.jpg'
+      },
+      {
+        title: "School Visits by First-Year Student Teachers · 17 Aug to 30 Sep 2026 · Photo 10",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/14-school-visit-10.jpg'
+      },
+      {
+        title: "Mock Parliament · 08 October 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/24-mock-parliament.jpg'
+      },
+      {
+        title: "Saraswathi Pooje · 16 October 2026",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/25-saraswathi-pooje.jpg'
+      },
+      {
+        title: "Special Lecture on KAS & Indian Constitution",
+        category: 'classroom',
+        categoryLabel: 'Classroom & Workshops',
+        url: 'img/gallery/11-lecture-kas-constitution.jpg'
+      },
+      {
+        title: "School Visit Recall: Deepa High School, Roopanagar",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/19-school-recall-deepa.jpg'
+      },
+      {
+        title: "School Visit Revisit: KPS Yelwala",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/20-school-revisit-kps-yelwala.jpg'
+      },
+      {
+        title: "School Visit Reflection: St. Thomas High School, Vishweshwaranagara",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/21-school-reflection-st-thomas.jpg'
+      },
+      {
+        title: "School Visit Resume: KPS MG Koppal",
+        category: 'cultural',
+        categoryLabel: 'Cultural & Events',
+        url: 'img/gallery/22-school-resume-kps-mg-koppal.jpg'
+      }
+    ];
+
+    /* -----------------------------------------------------------------------
+     * 2. APPLICATION STATE
+     * ----------------------------------------------------------------------- */
+    let currentSlide = 0;
+    let slideInterval = null;
+    let currentNotifIndex = 0;
+    let notifInterval = null;
+    let currentGalleryFilter = 'all';
+    let filteredGalleryList = [...galleryPhotos];
+    let currentLightboxIndex = 0;
+    let toastTimer = null;
+
+    const defaultImages = {
+      hero0: 'img/campus.jpg',
+      chairman: 'img/chairman.jpg'
+    };
+
+    /* -----------------------------------------------------------------------
+     * 3. MULTI-VIEW NAVIGATION & DROPDOWNS
+     * ----------------------------------------------------------------------- */
+    function navigateTo(viewName, subTab = null) {
+      // Hide all views
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.classList.remove('active-view');
+      });
+
+      // Show selected view
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.add('active-view');
+      }
+
+      // Close open dropdowns
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => dd.classList.remove('open'));
+
+      // Update active navbar pill styling
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const isMatch = link.getAttribute('data-nav') === viewName;
+        if (isMatch) {
+          link.classList.add('bg-gold', 'text-navy-dark', 'shadow-md');
+          link.classList.remove('text-white');
+        } else {
+          link.classList.remove('bg-gold', 'text-navy-dark', 'shadow-md');
+          link.classList.add('text-white');
+        }
+      });
+
+      // Update mobile label
+      const labels = {
+        home: 'Home',
+        about: 'About Us',
+        courses: 'Courses',
+        gallery: 'Photo Gallery',
+        contact: 'Contact Us'
+      };
+      const mobileLabel = document.getElementById('mobileActiveLabel');
+      if (mobileLabel) mobileLabel.textContent = labels[viewName] || 'Home';
+
+      // Activate sub-tabs if provided
+      if (viewName === 'about') {
+        switchAboutTab(subTab || 'college');
+      } else if (viewName === 'courses') {
+        switchCourseTab(subTab || 'bed');
+      }
+
+      // Smoothly scroll to top of page on sub-view switch
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDropdown(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const isOpen = el.classList.contains('open');
+      document.querySelectorAll('.nav-dropdown').forEach((d) => d.classList.remove('open'));
+      if (!isOpen) el.classList.add('open');
+    }
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-dropdown')) {
+        document.querySelectorAll('.nav-dropdown').forEach((d) => d.classList.remove('open'));
+      }
+    });
+
+    function switchAboutTab(tabKey) {
+      document.querySelectorAll('.about-panel').forEach((panel) => panel.classList.add('hidden'));
+      const activePanel = document.getElementById(`about-panel-${tabKey}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.about-tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-about-tab') === tabKey;
+        btn.className = active
+          ? 'about-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow transition-all'
+          : 'about-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-surface text-navy hover:bg-gold-pale border border-slate-200 transition-all';
+      });
+    }
+
+    function switchCourseTab(tabKey) {
+      document.querySelectorAll('.course-panel').forEach((panel) => panel.classList.add('hidden'));
+      const activePanel = document.getElementById(`course-panel-${tabKey}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.course-tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-course-tab') === tabKey;
+        btn.className = active
+          ? 'course-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow transition-all'
+          : 'course-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-surface text-navy hover:bg-gold-pale border border-slate-200 transition-all';
+      });
+    }
+
+    /* -----------------------------------------------------------------------
+     * 4. HERO CAROUSEL LOGIC
+     * ----------------------------------------------------------------------- */
+    function showSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      if (!slides.length) return;
+
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active-slide', i === currentSlide);
+      });
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.remove('w-2.5', 'bg-white/60');
+          dot.classList.add('w-7', 'bg-gold');
+        } else {
+          dot.classList.remove('w-7', 'bg-gold');
+          dot.classList.add('w-2.5', 'bg-white/60');
+        }
+      });
+    }
+
+    function changeSlide(step) {
+      showSlide(currentSlide + step);
+      restartSlideTimer();
+    }
+
+    function goToSlide(idx) {
+      showSlide(idx);
+      restartSlideTimer();
+    }
+
+    function restartSlideTimer() {
+      if (slideInterval) clearInterval(slideInterval);
+      slideInterval = setInterval(() => showSlide(currentSlide + 1), 5500);
+    }
+
+    /* -----------------------------------------------------------------------
+     * 5. NOTIFICATION TICKER & MODAL LOGIC
+     * ----------------------------------------------------------------------- */
+    function renderNotification() {
+      const item = notifications[currentNotifIndex];
+      const ticker = document.getElementById('tickerText');
+      const counter = document.getElementById('notifCounter');
+      if (!ticker || !item) return;
+
+      // Re-trigger subtle fade animation
+      ticker.classList.remove('ticker-animate');
+      void ticker.offsetWidth;
+      ticker.innerHTML = `
+        <span class="bg-gold text-white text-[10px] sm:text-xs font-bold uppercase px-2.5 py-0.5 rounded-full">${item.badge}</span>
+        <span>${item.short}</span>
+      `;
+      ticker.classList.add('ticker-animate');
+
+      if (counter) {
+        counter.textContent = `Notice ${currentNotifIndex + 1} of ${notifications.length} • Click to view details`;
+      }
+    }
+
+    function cycleNotification(step) {
+      currentNotifIndex = (currentNotifIndex + step + notifications.length) % notifications.length;
+      renderNotification();
+      restartNotifTimer();
+    }
+
+    function restartNotifTimer() {
+      if (notifInterval) clearInterval(notifInterval);
+      notifInterval = setInterval(() => {
+        currentNotifIndex = (currentNotifIndex + 1) % notifications.length;
+        renderNotification();
+      }, 6500);
+    }
+
+    function openNotificationModal() {
+      const item = notifications[currentNotifIndex];
+      const modal = document.getElementById('notifModal');
+      document.getElementById('modalNotifDate').textContent = item.date;
+      document.getElementById('modalNotifTitle').textContent = item.title;
+      document.getElementById('modalNotifBody').textContent = item.body;
+
+      const actionBtn = document.getElementById('modalNotifAction');
+      actionBtn.textContent = item.actionLabel;
+      actionBtn.onclick = () => {
+        closeNotificationModal();
+        item.actionTarget();
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNotificationModal() {
+      const modal = document.getElementById('notifModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* -----------------------------------------------------------------------
+     * 6. HAMBURGER SLIDE-OUT DRAWER
+     * ----------------------------------------------------------------------- */
+    function toggleDrawer(open) {
+      const overlay = document.getElementById('drawerOverlay');
+      const drawer = document.getElementById('sideDrawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          overlay.classList.remove('opacity-0');
+          drawer.classList.remove('-translate-x-full');
+        });
+      } else {
+        overlay.classList.add('opacity-0');
+        drawer.classList.add('-translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 280);
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+     * 7. FACULTY & GALLERY RENDERING + LIGHTBOX
+     * ----------------------------------------------------------------------- */
+    function renderFaculties() {
+      const grid = document.getElementById('facultyGrid');
+      if (!grid) return;
+      grid.innerHTML = facultyMembers.map((f) => `
+        <div class="p-4 rounded-2xl bg-surface border border-slate-200/80 flex items-center gap-3.5 hover:border-gold/60 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-navy to-royal text-gold-bright font-serif font-bold text-base flex items-center justify-center shrink-0 shadow-sm">
+            ${f.initials}
+          </div>
+          <div class="min-w-0">
+            <h4 class="font-bold text-navy text-sm truncate">${f.name}</h4>
+            <p class="text-xs font-semibold text-gold">${f.role}</p>
+            ${f.dept ? `<p class="text-[11px] text-slate-500 truncate">${f.dept}</p>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterGallery(category) {
+      currentGalleryFilter = category;
+      filteredGalleryList = category === 'all'
+        ? [...galleryPhotos]
+        : galleryPhotos.filter((p) => p.category === category);
+
+      document.querySelectorAll('.gallery-filter-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-filter') === category;
+        btn.className = active
+          ? 'gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow transition-all'
+          : 'gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-surface text-navy hover:bg-gold-pale border border-slate-200 transition-all';
+      });
+
+      const grid = document.getElementById('galleryGrid');
+      if (!grid) return;
+      grid.innerHTML = filteredGalleryList.map((item, idx) => `
+        <button
+          type="button"
+          onclick="openLightbox(${idx})"
+          class="group text-left bg-white rounded-2xl overflow-hidden shadow-card border border-slate-200/80 hover:-translate-y-1 transition-all duration-300"
+        >
+          <div class="aspect-[4/3] overflow-hidden bg-slate-100 relative">
+            <img
+              src="${item.url}"
+              alt="${item.title}"
+              onerror="this.src='https://placehold.co/600x450/1B365D/F5E8CE?text=IOET+College+Photo';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-navy-deep/0 group-hover:bg-navy-deep/30 transition-colors flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 bg-white/90 text-navy text-xs font-bold px-3.5 py-1.5 rounded-full shadow transition-opacity">View Photo</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-gold">${item.categoryLabel}</p>
+            <h4 class="font-semibold text-sm text-navy mt-0.5 line-clamp-2">${item.title.split(' · ')[0]}</h4>
+            ${item.title.includes(' · ') ? `<p class="text-[11px] text-slate-500 mt-0.5">${item.title.split(' · ').slice(1).join(' · ')}</p>` : ''}
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxUI();
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function stepLightbox(step) {
+      currentLightboxIndex = (currentLightboxIndex + step + filteredGalleryList.length) % filteredGalleryList.length;
+      updateLightboxUI();
+    }
+
+    function updateLightboxUI() {
+      const photo = filteredGalleryList[currentLightboxIndex];
+      if (!photo) return;
+      document.getElementById('lightboxImg').src = photo.url;
+      document.getElementById('lightboxTitle').textContent = photo.title;
+      document.getElementById('lightboxCat').textContent = photo.categoryLabel;
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* -----------------------------------------------------------------------
+     * 9. CONTACT FORM SUBMISSION & TOAST FEEDBACK
+     * ----------------------------------------------------------------------- */
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const topic = document.getElementById('inqTopic').value;
+      event.target.reset();
+      showToast(`Thank you, ${name}! Your enquiry regarding "${topic}" has been submitted.`);
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      const msg = document.getElementById('toastMessage');
+      msg.textContent = message;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 4200);
+    }
+
+    /* -----------------------------------------------------------------------
+     * 10. INITIALIZATION ON PAGE LOAD
+     * ----------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('home');
+      showSlide(0);
+      restartSlideTimer();
+      renderNotification();
+      restartNotifTimer();
+      renderFaculties();
+      filterGallery('all');
+    });
+
+    // Keyboard Escape closes open modals/drawers
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeNotificationModal();
+        closeLightbox();
+        toggleDrawer(false);
+      }
+    });
+  </script>
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="8d95c979-80c5-436d-a084-8d19111ef70c" data-app-host="app.netlify.com" data-account-tier="free"></script>
