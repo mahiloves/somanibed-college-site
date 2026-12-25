@@ -148,26 +148,6 @@
       width: 0 !important;
       height: 0 !important;
     }
-  @keyframes modalFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-    .modal-animate {
-      animation: modalFadeIn 0.25s ease-out forwards;
-    }
-    .drawer-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .drawer-scroll::-webkit-scrollbar-thumb {
-      background-color: rgba(200, 146, 42, 0.45);
-      border-radius: 9999px;
-    }
   </style>
   <!-- JSON-LD structured data for Google Search -->
   <script type="application/ld+json">
@@ -987,28 +967,11 @@
         <!-- Sub-tab 5: Faculties Directory -->
         <div id="about-panel-faculties" class="about-panel hidden bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80 space-y-6">
           <div>
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold bg-gold-pale px-3.5 py-1 rounded-full border border-gold/30 mb-2">Academic Leadership &amp; Staff Directory</span>
             <h3 class="font-serif text-2xl font-bold text-navy">Dedicated Teaching &amp; Academic Faculty</h3>
-            <p class="text-sm text-slate-600 mt-1">Experienced teacher-educators and committed administrative staff mentoring prospective teachers across core pedagogy and methodology departments.</p>
+            <p class="text-sm text-slate-600 mt-1">Experienced teacher-educators mentoring prospective teachers across core pedagogy and methodology departments.</p>
           </div>
-          <div class="flex flex-wrap gap-2" id="facultyFilterBtns">
-            <button type="button" data-filter="all" onclick="filterFaculty('all')" class="faculty-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow transition-all">All Members (11)</button>
-            <button type="button" data-filter="teaching" onclick="filterFaculty('teaching')" class="faculty-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-surface text-navy hover:bg-gold-pale border border-slate-200 transition-all">Teaching Faculty (5)</button>
-            <button type="button" data-filter="staff" onclick="filterFaculty('staff')" class="faculty-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-surface text-navy hover:bg-gold-pale border border-slate-200 transition-all">Administrative &amp; Support Staff (6)</button>
-          </div>
-          <div id="teachingSection" class="space-y-4">
-            <div class="flex items-center gap-2.5">
-              <span class="w-2 h-6 rounded-full bg-gradient-to-b from-gold to-gold-bright"></span>
-              <h4 class="font-serif text-xl font-bold text-navy">Teaching Faculty</h4>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="teachingFacultyGrid"></div>
-          </div>
-          <div id="staffSection" class="space-y-4 pt-6 border-t border-slate-200/80">
-            <div class="flex items-center gap-2.5">
-              <span class="w-2 h-6 rounded-full bg-gradient-to-b from-navy to-royal"></span>
-              <h4 class="font-serif text-xl font-bold text-navy">Administrative &amp; Support Staff</h4>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="staffFacultyGrid"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="facultyGrid">
+            <!-- Populated cleanly via JS -->
           </div>
         </div>
       </section>
@@ -1563,125 +1526,17 @@
     ];
 
     const facultyMembers = [
-      {
-        name: 'Dr. Usha R. G.',
-        role: 'Principal / Assistant Professor',
-        dept: 'M.Sc. (Maths), M.Sc. (Phy), M.Ed., KSET, Ph.D.',
-        initials: 'UR',
-        group: 'teaching',
-        photo: 'img/principal.jpg',
-        highlights: ['Principal', 'Mathematics & Physics', 'Ph.D.'],
-        ctaLabel: "View Principal's Profile",
-        profile: {
-          institution: 'The Institute of Education Onkarmal Somani College of Education, Saraswathipuram, Mysuru',
-          heading: "Principal's Profile & Message",
-          sections: [
-            {
-              number: '01',
-              title: 'Academic Qualifications',
-              points: [
-                'M.Sc. (Mathematics), M.Sc. (Physics), M.Ed., KSET, Ph.D.',
-                'Serving as Principal and Assistant Professor at The Institute of Education Onkarmal Somani College of Education, Mysuru.'
-              ]
-            },
-            {
-              number: '02',
-              title: "Message from the Principal's Desk",
-              points: [
-                'The Institute of Education Onkarmal Somani College of Education started in the year 1955, and is the second oldest college in the University of Mysore. It has the privilege of taking shelter under the umbrella of the reputed The Institute of Education Trust (R.), established to serve needy students from poor and socially deprived communities.',
-                'The college strives always to go beyond the curriculum. The various methodology departments facilitate this purpose through their respective club activities. Our college is always in the preferred list of students aspiring to do B.Ed., supported by dedicated teaching and non-teaching staff.'
-              ]
-            }
-          ]
-        }
-      },
-      {
-        name: 'Sri. Sanjay Bagadekar',
-        role: 'Assistant Professor',
-        dept: '',
-        initials: 'SB',
-        group: 'teaching'
-      },
-      {
-        name: 'Dr. Vinutha M.',
-        role: 'Assistant Professor',
-        dept: '',
-        initials: 'VM',
-        group: 'teaching'
-      },
-      {
-        name: 'Rajeev Sharma M.',
-        role: 'Assistant Professor',
-        dept: 'M.A., M.Ed.',
-        initials: 'RS',
-        group: 'teaching',
-        // photo: 'img/rajeev-sharma.jpg', // Uncomment once photo is added to img/ folder
-        highlights: ['Resource Person', 'Exam Guidance', 'Publications'],
-        ctaLabel: 'View Biodata & Achievements',
-        profile: {
-          institution: 'The Institute of Education Onkarmal Somani College of Education, Saraswathipuram, Mysuru',
-          heading: 'Professional Achievements and Contributions',
-          sections: [
-            {
-              number: '01',
-              title: 'Academic and Professional Experience',
-              points: [
-                'Working as an Assistant Professor in the field of teacher education.',
-                'Actively involved in academic activities, student development, and institutional programmes.'
-              ]
-            },
-            {
-              number: '02',
-              title: 'Resource Person and Social Contributions',
-              points: [
-                'Served as a Resource Person for KSOU, Janabuthi, and Kriya Competitive Examination Training Programmes.',
-                'Associated with various educational institutions as a Resource Person.',
-                "Working with RLHP NGO to promote and uplift girls' education in rural areas.",
-                'Contributing towards educational empowerment and creating learning opportunities for rural girls.'
-              ]
-            },
-            {
-              number: '03',
-              title: 'Educational and Competitive Examination Guidance',
-              points: [
-                'Guiding students in competitive examinations.',
-                'Motivating student teachers towards professional development and career opportunities.'
-              ]
-            },
-            {
-              number: '04',
-              title: 'Community Development',
-              points: [
-                'Actively participating in educational awareness and social development activities.',
-                'Supporting initiatives that promote education and empowerment among rural communities.'
-              ]
-            },
-            {
-              number: '05',
-              title: 'Publications in Newspapers',
-              subtitle: 'Significant Themes',
-              points: [
-                'Published articles on various educational, social, and contemporary issues.',
-                'Contributed articles to several local and regional newspapers.',
-                'Written on education, social awareness, human values, health, culture, and current affairs.'
-              ]
-            }
-          ]
-        }
-      },
-      {
-        name: 'Raghavi H B',
-        role: 'Assistant Professor',
-        dept: '',
-        initials: 'RH',
-        group: 'teaching'
-      },
-      { name: 'Sri. P. S. Girisha', role: 'Technician', dept: '', initials: 'PG', group: 'staff' },
-      { name: 'Sreenivasa Murthy K. A.', role: 'Accountant', dept: '', initials: 'SM', group: 'staff' },
-      { name: 'Sri. T. D. Gangadharaiah', role: 'Library Clerk', dept: '', initials: 'TG', group: 'staff' },
-      { name: 'Smt. Vani R. S.', role: 'Library Assistant', dept: '', initials: 'VR', group: 'staff' },
-      { name: 'Sahana P', role: 'Support Staff', dept: '', initials: 'SP', group: 'staff' },
-      { name: 'S. Murugan', role: 'Sweeper', dept: '', initials: 'MU', group: 'staff' }
+      { name: 'Dr. Usha R. G.', role: 'Principal / Assistant Professor', dept: 'M.Sc. (Maths), M.Sc. (Phy), M.Ed., KSET, Ph.D', initials: 'UR' },
+      { name: 'Sri. Sanjay Bagadekar', role: 'Assistant Professor', dept: '', initials: 'SB' },
+      { name: 'Dr. Vinutha M.', role: 'Assistant Professor', dept: '', initials: 'VM' },
+      { name: 'Rajeev Sharma M.', role: 'Assistant Professor', dept: 'M.A., M.Ed.', initials: 'RS' },
+      { name: 'Raghavi H B', role: 'Assistant Professor', dept: '', initials: 'RH' },
+      { name: 'Sri. P. S. Girisha', role: 'Technician', dept: '', initials: 'PG' },
+      { name: 'Sreenivasa Murthy K. A.', role: 'Accountant', dept: '', initials: 'SM' },
+      { name: 'Sri. T. D. Gangadharaiah', role: 'Library Clerk', dept: '', initials: 'TG' },
+      { name: 'Smt. Vani R. S.', role: 'Library Assistant', dept: '', initials: 'VR' },
+      { name: 'Sahana P', role: 'Support Staff', dept: '', initials: 'SP' },
+      { name: 'S. Murugan', role: 'Sweeper', dept: '', initials: 'MU' }
     ];
 
     const galleryPhotos = [
@@ -2356,192 +2211,22 @@
     /* -----------------------------------------------------------------------
      * 7. FACULTY & GALLERY RENDERING + LIGHTBOX
      * ----------------------------------------------------------------------- */
-function buildFacultyAvatar(f, sizeClasses = 'w-14 h-14 text-base') {
-          if (f.photo) {
-            return `
-              <div class="${sizeClasses} rounded-xl bg-gradient-to-br from-navy to-royal text-gold-bright font-serif font-bold flex items-center justify-center shrink-0 shadow-sm overflow-hidden border border-gold/50 relative">
-                <img
-                  src="${f.photo}"
-                  alt="${f.name}"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  class="w-full h-full object-cover object-top"
-                />
-                <span style="display:none;" class="w-full h-full items-center justify-center">${f.initials}</span>
-              </div>
-            `;
-          }
-          return `
-            <div class="${sizeClasses} rounded-xl bg-gradient-to-br from-navy to-royal text-gold-bright font-serif font-bold flex items-center justify-center shrink-0 shadow-sm border border-gold/30">
-              ${f.initials}
-            </div>
-          `;
-        }
-    
-        function renderFaculties() {
-          const teachingGrid = document.getElementById('teachingFacultyGrid');
-          const staffGrid = document.getElementById('staffFacultyGrid');
-          if (!teachingGrid || !staffGrid) return;
-    
-          const teachingHTML = [];
-          const staffHTML = [];
-    
-          facultyMembers.forEach((f, idx) => {
-            if (f.group === 'teaching') {
-              const hasProfile = Boolean(f.profile);
-              const clickableAttr = hasProfile ? `onclick="openFacultyModal(${idx})"` : '';
-              const interactiveClasses = hasProfile
-                ? 'cursor-pointer hover:-translate-y-1 hover:shadow-card hover:border-gold/80'
-                : 'hover:border-gold/50';
-    
-              const highlightBadges = f.highlights && f.highlights.length
-                ? `<div class="flex flex-wrap gap-1.5 pt-2.5">
-                    ${f.highlights.map((tag) => `<span class="text-[10px] font-semibold bg-white text-navy border border-slate-200 px-2.5 py-0.5 rounded-full">${tag}</span>`).join('')}
-                  </div>`
-                : '';
-    
-              const footerAction = hasProfile
-                ? `
-                  <div class="pt-3 mt-auto border-t border-slate-200/70 flex items-center justify-between">
-                    <span class="text-[11px] font-bold text-royal group-hover:text-gold transition-colors">${f.ctaLabel || 'View Biodata & Achievements'}</span>
-                    <span class="w-7 h-7 rounded-full bg-navy group-hover:bg-gold text-white group-hover:text-navy-dark flex items-center justify-center text-xs font-bold transition-colors">&rarr;</span>
-                  </div>
-                `
-                : '';
-    
-              teachingHTML.push(`
-                <div ${clickableAttr} class="group p-5 rounded-2xl bg-surface border border-slate-200/80 flex flex-col gap-3 transition-all duration-200 ${interactiveClasses}">
-                  <div class="flex items-start gap-3.5">
-                    ${buildFacultyAvatar(f, 'w-14 h-14 text-base')}
-                    <div class="min-w-0 flex-1">
-                      <h4 class="font-bold text-navy text-base leading-snug group-hover:text-royal transition-colors">${f.name}</h4>
-                      <p class="text-xs font-semibold text-gold mt-0.5">${f.role}</p>
-                      ${f.dept ? `<p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${f.dept}</p>` : ''}
-                    </div>
-                  </div>
-                  ${highlightBadges}
-                  ${footerAction}
-                </div>
-              `);
-            } else {
-              staffHTML.push(`
-                <div class="p-4 rounded-2xl bg-surface border border-slate-200/80 flex items-center gap-3.5 hover:border-gold/50 transition-colors">
-                  ${buildFacultyAvatar(f, 'w-12 h-12 text-sm')}
-                  <div class="min-w-0">
-                    <h4 class="font-bold text-navy text-sm truncate">${f.name}</h4>
-                    <p class="text-xs font-semibold text-gold">${f.role}</p>
-                    ${f.dept ? `<p class="text-[11px] text-slate-500 truncate">${f.dept}</p>` : ''}
-                  </div>
-                </div>
-              `);
-            }
-          });
-    
-          teachingGrid.innerHTML = teachingHTML.join('');
-          staffGrid.innerHTML = staffHTML.join('');
-        }
-    
-        function filterFaculty(category) {
-          const teachingSec = document.getElementById('teachingSection');
-          const staffSec = document.getElementById('staffSection');
-    
-          if (category === 'all') {
-            teachingSec.classList.remove('hidden');
-            staffSec.classList.remove('hidden');
-            staffSec.classList.add('pt-6', 'border-t', 'border-slate-200/80');
-          } else if (category === 'teaching') {
-            teachingSec.classList.remove('hidden');
-            staffSec.classList.add('hidden');
-          } else {
-            teachingSec.classList.add('hidden');
-            staffSec.classList.remove('hidden', 'pt-6', 'border-t', 'border-slate-200/80');
-          }
-    
-          document.querySelectorAll('.faculty-filter-btn').forEach((btn) => {
-            const active = btn.getAttribute('data-filter') === category;
-            btn.className = active
-              ? 'faculty-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow transition-all'
-              : 'faculty-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-surface text-navy hover:bg-gold-pale border border-slate-200 transition-all';
-          });
-        }
-    
-        function openFacultyModal(index) {
-          const f = facultyMembers[index];
-          if (!f || !f.profile) return;
-    
-          const modal = document.getElementById('facultyBioModal');
-          const avatarEl = document.getElementById('facultyModalAvatar');
-          const roleEl = document.getElementById('facultyModalRole');
-          const qualEl = document.getElementById('facultyModalQual');
-          const nameEl = document.getElementById('facultyModalName');
-          const instEl = document.getElementById('facultyModalInstitution');
-          const headingEl = document.getElementById('facultyModalSectionHeading');
-          const sectionsEl = document.getElementById('facultyModalSections');
-    
-          if (f.photo) {
-            avatarEl.innerHTML = `
-              <img
-                src="${f.photo}"
-                alt="${f.name}"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                class="w-full h-full object-cover object-top"
-              />
-              <span style="display:none;" class="w-full h-full items-center justify-center font-serif text-2xl sm:text-3xl font-bold text-gold-bright">${f.initials}</span>
-            `;
-          } else {
-            avatarEl.innerHTML = `<span class="font-serif text-2xl sm:text-3xl font-bold text-gold-bright">${f.initials}</span>`;
-          }
-    
-          roleEl.textContent = f.role;
-          if (f.dept) {
-            qualEl.textContent = f.dept;
-            qualEl.classList.remove('hidden');
-          } else {
-            qualEl.classList.add('hidden');
-          }
-          nameEl.textContent = f.name;
-          instEl.textContent = f.profile.institution || 'The Institute of Education Onkarmal Somani College of Education, Mysuru';
-          headingEl.textContent = f.profile.heading || 'Professional Achievements & Contributions';
-    
-          sectionsEl.innerHTML = f.profile.sections.map((sec) => `
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
-              <div class="flex items-start gap-3">
-                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-navy to-royal text-gold-bright font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
-                  ${sec.number}
-                </span>
-                <div class="flex-1 min-w-0">
-                  <h5 class="font-serif text-base sm:text-lg font-bold text-navy leading-snug">${sec.title}</h5>
-                  ${sec.subtitle ? `<span class="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider text-gold bg-gold-pale border border-gold/30 px-2.5 py-0.5 rounded-full">${sec.subtitle}</span>` : ''}
-                </div>
-              </div>
-              <ul class="space-y-2 pl-1 sm:pl-11">
-                ${sec.points.map((pt) => `
-                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
-                    <span>${pt}</span>
-                  </li>
-                `).join('')}
-              </ul>
-            </div>
-          `).join('');
-    
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-          document.body.style.overflow = 'hidden';
-        }
-    
-        function closeFacultyModal() {
-          const modal = document.getElementById('facultyBioModal');
-          if (!modal) return;
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-          document.body.style.overflow = '';
-        }
-    
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closeFacultyModal();
-          }
-        });
+    function renderFaculties() {
+      const grid = document.getElementById('facultyGrid');
+      if (!grid) return;
+      grid.innerHTML = facultyMembers.map((f) => `
+        <div class="p-4 rounded-2xl bg-surface border border-slate-200/80 flex items-center gap-3.5 hover:border-gold/60 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-navy to-royal text-gold-bright font-serif font-bold text-base flex items-center justify-center shrink-0 shadow-sm">
+            ${f.initials}
+          </div>
+          <div class="min-w-0">
+            <h4 class="font-bold text-navy text-sm truncate">${f.name}</h4>
+            <p class="text-xs font-semibold text-gold">${f.role}</p>
+            ${f.dept ? `<p class="text-[11px] text-slate-500 truncate">${f.dept}</p>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
 
     function filterGallery(category) {
       currentGalleryFilter = category;
@@ -2655,65 +2340,5 @@ function buildFacultyAvatar(f, sizeClasses = 'w-14 h-14 text-base') {
       }
     });
   </script>
-  <div
-    id="facultyBioModal"
-    onclick="if (event.target === this) closeFacultyModal();"
-    class="fixed inset-0 bg-navy-deep/70 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-5"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="facultyModalName"
-  >
-    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] shadow-2xl border border-slate-200 overflow-hidden flex flex-col modal-animate">
-      <!-- Modal Header -->
-      <div class="bg-gradient-to-r from-navy-dark via-navy to-royal text-white px-5 sm:px-7 py-5 border-b-4 border-gold relative shrink-0">
-        <button
-          type="button"
-          onclick="closeFacultyModal()"
-          aria-label="Close Faculty Profile"
-          class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-gold hover:text-navy-dark text-white font-bold flex items-center justify-center transition-colors"
-        >
-          ✕
-        </button>
-
-        <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 pr-8 sm:pr-10 text-center sm:text-left">
-          <div id="facultyModalAvatar" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/10 border-2 border-gold shadow-lg flex items-center justify-center overflow-hidden shrink-0"></div>
-
-          <div class="space-y-1.5 min-w-0">
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span id="facultyModalRole" class="inline-block bg-gold text-navy-dark text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full"></span>
-              <span id="facultyModalQual" class="hidden inline-block bg-white/15 border border-white/25 text-gold-soft text-[11px] font-semibold px-3 py-0.5 rounded-full"></span>
-            </div>
-            <h3 id="facultyModalName" class="font-serif text-xl sm:text-2xl font-extrabold text-white leading-tight"></h3>
-            <p id="facultyModalInstitution" class="text-xs text-slate-200 leading-snug"></p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Modal Scrollable Content -->
-      <div class="flex-1 overflow-y-auto drawer-scroll p-5 sm:p-7 bg-surface/70 space-y-5">
-        <div class="flex items-center gap-2.5">
-          <span class="w-1.5 h-6 rounded-full bg-gold"></span>
-          <h4 id="facultyModalSectionHeading" class="font-serif text-lg sm:text-xl font-bold text-navy"></h4>
-        </div>
-
-        <div id="facultyModalSections" class="space-y-4"></div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="bg-white border-t border-slate-200 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
-          The Institute of Education Onkarmal Somani College of Education, Mysuru
-        </p>
-        <button
-          type="button"
-          onclick="closeFacultyModal()"
-          class="px-5 py-2 rounded-full bg-navy hover:bg-gold hover:text-navy-dark text-white text-xs font-bold shadow transition-colors"
-        >
-          Close Profile
-        </button>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="8d95c979-80c5-436d-a084-8d19111ef70c" data-app-host="app.netlify.com" data-account-tier="free"></script>
