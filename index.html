@@ -1573,10 +1573,11 @@
         group: 'teaching'
       },
       {
-        name: 'Rajeev Sharma M.',
+        name: 'Sri. Rajeev Sharma M.',
         role: 'Assistant Professor',
         dept: 'M.A., M.Ed.',
         initials: 'RS',
+        photo: 'img/rajeev-sharma.jpg',
         group: 'teaching',
         highlights: ['Resource Person', 'Exam Guidance', 'Publications'],
         profile: {
@@ -1588,7 +1589,7 @@
               title: 'Academic and Professional Experience',
               points: [
                 'Working as an Assistant Professor in the field of teacher education.',
-                'Actively involved in academic activities, student development, and institutional programmes.'
+                'Actively involved in academic activities, student development and institutional programmes.'
               ]
             },
             {
@@ -1624,7 +1625,7 @@
               points: [
                 'Published articles on various educational, social, and contemporary issues.',
                 'Contributed articles to several local and regional newspapers.',
-                'Written on education, social awareness, human values, health, culture, and current affairs.'
+                'Written on education, social awareness, human values, health, culture and current affairs.'
               ]
             }
           ]
@@ -2364,9 +2365,16 @@
           teachingHTML.push(`
             <div ${clickableAttr} class="group p-5 rounded-2xl bg-surface border border-slate-200/80 flex flex-col gap-3 transition-all duration-200 ${interactiveClasses}">
               <div class="flex items-start gap-3.5">
-                <div class="w-14 h-14 text-base rounded-xl bg-gradient-to-br from-navy to-royal text-gold-bright font-serif font-bold flex items-center justify-center shrink-0 shadow-sm border border-gold/30">
-                  ${f.initials}
-                </div>
+                ${f.photo ? `
+                  <div class="w-14 h-14 text-base rounded-xl overflow-hidden shrink-0 shadow-sm border border-gold/30 bg-gradient-to-br from-navy to-royal">
+                    <img src="${f.photo}" alt="${f.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover object-top" />
+                    <span style="display:none;" class="w-full h-full items-center justify-center text-gold-bright font-serif font-bold">${f.initials}</span>
+                  </div>
+                ` : `
+                  <div class="w-14 h-14 text-base rounded-xl bg-gradient-to-br from-navy to-royal text-gold-bright font-serif font-bold flex items-center justify-center shrink-0 shadow-sm border border-gold/30">
+                    ${f.initials}
+                  </div>
+                `}
                 <div class="min-w-0 flex-1">
                   <h4 class="font-bold text-navy text-base leading-snug group-hover:text-royal transition-colors">${f.name}</h4>
                   <p class="text-xs font-semibold text-gold mt-0.5">${f.role}</p>
@@ -2401,7 +2409,9 @@
       if (!f || !f.profile) return;
 
       const modal = document.getElementById('facultyBioModal');
-      document.getElementById('facultyModalAvatar').innerHTML = `<span class="font-serif text-2xl sm:text-3xl font-bold text-gold-bright">${f.initials}</span>`;
+      document.getElementById('facultyModalAvatar').innerHTML = f.photo
+        ? `<img src="${f.photo}" alt="${f.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover object-top" /><span style="display:none;" class="w-full h-full items-center justify-center font-serif text-2xl sm:text-3xl font-bold text-gold-bright">${f.initials}</span>`
+        : `<span class="font-serif text-2xl sm:text-3xl font-bold text-gold-bright">${f.initials}</span>`;
       document.getElementById('facultyModalRole').textContent = f.role;
 
       const qualEl = document.getElementById('facultyModalQual');
