@@ -761,6 +761,7 @@
                   <div class="w-36 h-40 sm:w-36 sm:h-44 rounded-2xl overflow-hidden border-2 border-gold/70 shadow-md bg-slate-100">
                     <img
                       id="chairmanPhotoHome"
+                      onclick="openProfileViewer('img/chairman.jpg', 'Dr. M. Puttaswamy')"
                       src="img/chairman.jpg"
                       alt="Dr. M. Puttaswamy - Chairman & Managing Trustee"
                       onerror="this.src='img/chairman.jpg';"
@@ -876,6 +877,7 @@
           <div class="flex flex-col md:flex-row items-center md:items-start gap-7">
             <div class="w-44 h-52 rounded-2xl overflow-hidden border-2 border-gold shadow-lg shrink-0 bg-slate-100">
               <img
+                onclick="openProfileViewer('img/principal.jpg', 'Dr. Usha R. G.')"
                 src="img/principal.jpg"
                 alt="Dr. Usha R. G. - Principal"
                 onerror="this.src='img/principal.jpg';"
@@ -902,6 +904,7 @@
             <div class="w-44 h-52 rounded-2xl overflow-hidden border-2 border-gold shadow-lg shrink-0 bg-slate-100">
               <img
                 id="chairmanPhotoFull"
+                onclick="openProfileViewer('img/chairman.jpg', 'Dr. M. Puttaswamy')"
                 src="img/chairman.jpg"
                 alt="Dr. M. Puttaswamy - Chairman & Managing Trustee"
                 onerror="this.src='img/chairman.jpg';"
@@ -928,7 +931,7 @@
             <!-- Trustee 1 -->
             <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 text-center space-y-3 hover:-translate-y-1 transition-transform">
               <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden shadow-md border-2 border-gold/60 bg-slate-100">
-                <img src="img/chairman.jpg" alt="Dr. M. Puttaswamy - Chairman &amp; Managing Trustee" onerror="this.src='img/chairman.jpg';" class="w-full h-full object-cover object-top" />
+                <img onclick="openProfileViewer('img/chairman.jpg', 'Dr. M. Puttaswamy')" src="img/chairman.jpg" alt="Dr. M. Puttaswamy - Chairman &amp; Managing Trustee" onerror="this.src='img/chairman.jpg';" class="w-full h-full object-cover object-top" />
               </div>
               <h3 class="font-serif text-xl font-bold text-navy">Dr. M. Puttaswamy</h3>
               <p class="text-xs font-bold uppercase tracking-wider text-gold">Chairman &amp; Managing Trustee</p>
@@ -938,7 +941,7 @@
             <!-- Trustee 2 -->
             <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 text-center space-y-3 hover:-translate-y-1 transition-transform">
               <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden shadow-md border-2 border-gold/60 bg-slate-100">
-                <img src="img/kuber.jpg" alt="Mr. Kuber P. Gowda - Secretary & Managing Trustee" onerror="this.src='img/kuber.jpg';" class="w-full h-full object-cover object-top" />
+                <img onclick="openProfileViewer('img/kuber.jpg', 'Mr. Kuber P. Gowda')" src="img/kuber.jpg" alt="Mr. Kuber P. Gowda - Secretary & Managing Trustee" onerror="this.src='img/kuber.jpg';" class="w-full h-full object-cover object-top" />
               </div>
               <h3 class="font-serif text-xl font-bold text-navy">Mr. Kuber P. Gowda</h3>
               <p class="text-xs font-bold uppercase tracking-wider text-gold">Secretary &amp; Managing Trustee</p>
@@ -947,7 +950,7 @@
             <!-- Trustee 3 -->
             <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 text-center space-y-3 hover:-translate-y-1 transition-transform">
               <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden shadow-md border-2 border-gold/60 bg-slate-100">
-                <img src="img/prabha.jpg" alt="Smt. Prabha S - Managing Trustee" onerror="this.src='img/prabha.jpg';" class="w-full h-full object-cover object-top" />
+                <img onclick="openProfileViewer('img/prabha.jpg', 'Smt. Prabha S')" src="img/prabha.jpg" alt="Smt. Prabha S - Managing Trustee" onerror="this.src='img/prabha.jpg';" class="w-full h-full object-cover object-top" />
               </div>
               <h3 class="font-serif text-xl font-bold text-navy">Smt. Prabha S</h3>
               <p class="text-xs font-bold uppercase tracking-wider text-gold">Managing Trustee</p>
@@ -956,7 +959,7 @@
             <!-- Trustee 4 -->
             <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 text-center space-y-3 hover:-translate-y-1 transition-transform">
               <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden shadow-md border-2 border-gold/60 bg-slate-100">
-                <img src="img/geethanjali.jpg" alt="Ms. Geethanjali Puttaswamy - Chief Administrator &amp; Managing Trustee" onerror="this.src='img/geethanjali.jpg';" class="w-full h-full object-cover object-top" />
+                <img onclick="openProfileViewer('img/geethanjali.jpg', 'Ms. Geethanjali Puttaswamy')" src="img/geethanjali.jpg" alt="Ms. Geethanjali Puttaswamy - Chief Administrator &amp; Managing Trustee" onerror="this.src='img/geethanjali.jpg';" class="w-full h-full object-cover object-top" />
               </div>
               <h3 class="font-serif text-xl font-bold text-navy">Ms. Geethanjali Puttaswamy</h3>
               <p class="text-xs font-bold uppercase tracking-wider text-gold">Chief Administrator &amp; Managing Trustee</p>
@@ -2367,7 +2370,7 @@
               <div class="flex items-start gap-3.5">
                 ${f.photo ? `
                   <div class="w-14 h-14 text-base rounded-xl overflow-hidden shrink-0 shadow-sm border border-gold/30 bg-gradient-to-br from-navy to-royal">
-                    <img src="${f.photo}" alt="${f.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover object-top" />
+                    <img onclick="event.stopPropagation(); openProfileViewer('${f.photo}', '${String(f.name).replace(/'/g, '')}')" src="${f.photo}" alt="${f.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover object-top cursor-pointer" />
                     <span style="display:none;" class="w-full h-full items-center justify-center text-gold-bright font-serif font-bold">${f.initials}</span>
                   </div>
                 ` : `
@@ -2410,7 +2413,7 @@
 
       const modal = document.getElementById('facultyBioModal');
       document.getElementById('facultyModalAvatar').innerHTML = f.photo
-        ? `<img src="${f.photo}" alt="${f.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover object-top" /><span style="display:none;" class="w-full h-full items-center justify-center font-serif text-2xl sm:text-3xl font-bold text-gold-bright">${f.initials}</span>`
+        ? `<img onclick="openProfileViewer('${f.photo}', '${String(f.name).replace(/'/g, '')}')" src="${f.photo}" alt="${f.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover object-top cursor-pointer" /><span style="display:none;" class="w-full h-full items-center justify-center font-serif text-2xl sm:text-3xl font-bold text-gold-bright">${f.initials}</span>`
         : `<span class="font-serif text-2xl sm:text-3xl font-bold text-gold-bright">${f.initials}</span>`;
       document.getElementById('facultyModalRole').textContent = f.role;
 
@@ -2502,6 +2505,24 @@
       `).join('');
     }
 
+    function openProfileViewer(src, alt) {
+      const img = document.getElementById('profileViewerImg');
+      img.src = src;
+      img.alt = alt || 'Profile photo';
+      const viewer = document.getElementById('profileViewer');
+      viewer.classList.remove('hidden');
+      viewer.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProfileViewer() {
+      const viewer = document.getElementById('profileViewer');
+      viewer.classList.add('hidden');
+      viewer.classList.remove('flex');
+      document.getElementById('profileViewerImg').src = '';
+      document.body.style.overflow = '';
+    }
+
     function openLightbox(index) {
       currentLightboxIndex = index;
       updateLightboxUI();
@@ -2569,6 +2590,7 @@
       if (e.key === 'Escape') {
         closeNotificationModal();
         closeFacultyModal();
+        closeProfileViewer();
         closeLightbox();
         toggleDrawer(false);
       }
@@ -2634,5 +2656,10 @@
 
   <!-- ======================================================================= -->
 
-  </body>
+    <div id="profileViewer" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-[60] hidden items-center justify-center p-4" onclick="if(event.target===this) closeProfileViewer()">
+    <button type="button" onclick="closeProfileViewer()" aria-label="Close Photo Viewer" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-gold text-white text-xl flex items-center justify-center">✕</button>
+    <img id="profileViewerImg" src="" alt="Profile photo" class="max-h-[80vh] max-w-[92vw] w-auto rounded-2xl shadow-2xl border-2 border-white/20 object-contain" />
+  </div>
+
+</body>
 </html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="8d95c979-80c5-436d-a084-8d19111ef70c" data-app-host="app.netlify.com" data-account-tier="free"></script>
