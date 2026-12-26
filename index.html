@@ -1558,8 +1558,64 @@
         role: 'Principal / Assistant Professor',
         dept: 'M.Sc. (Maths), M.Sc. (Phy), M.Ed., KSET, Ph.D.',
         initials: 'UR',
+        photo: 'img/usha.jpg',
         group: 'teaching',
-        deskTab: 'principal'
+        deskTab: 'principal',
+        highlights: ['Ph.D. (Education)', '2 Books \u00b7 67 Articles', 'Resource Person'],
+        profile: {
+          institution: 'The Institute of Education Onkarmal Somani College of Education, Saraswathipuram, Mysuru',
+          heading: 'Professional Achievements and Contributions',
+          sections: [
+            {
+              number: '01',
+              title: 'Academic Qualifications',
+              points: [
+                'M.Sc. (Physics), M.Sc. (Mathematics), M.Sc. (Psychology), M.Ed., KSET and Ph.D. (Education).',
+                'K-SET (Education) qualified in 2014; Ph.D. awarded by Kuvempu University in April 2023.'
+              ]
+            },
+            {
+              number: '02',
+              title: 'Academic and Professional Experience',
+              points: [
+                'About 12 years of continuous service at the college: Lecturer (2014-2017), Assistant Professor (2017-2019), Assistant Professor (Aided post, 2019 till date).',
+                'Principal (In-charge) of the college from June 2023 till date.'
+              ]
+            },
+            {
+              number: '03',
+              title: 'Research',
+              points: [
+                'Ph.D. thesis: "A Comparative Study of State, CBSE and ICSE Science Curricula and its Related Factors of Secondary School Education."',
+                'M.Ed. dissertation: a study on learning difficulties in Algebra among 9th standard students of Mysore city.'
+              ]
+            },
+            {
+              number: '04',
+              title: 'Publications',
+              points: [
+                'Two books: "Enhancing Quality of Assessment in School Education" (2022) and "\u0c95\u0cc1\u0cb5\u0cc6\u0c82\u0caa\u0cc1 \u0c85\u0cb5\u0cb0 \u0cb8\u0cae\u0c95\u0cbe\u0cb2\u0cc0\u0ca8 \u0cb6\u0cc8\u0c95\u0ccd\u0cb7\u0ca3\u0cbf\u0c95 \u0c9a\u0cbf\u0c82\u0ca4\u0ca8\u0cc6\u0c97\u0cb3\u0cc1" (2024).',
+                '67 articles published in national and international journals and in newspapers (English and Kannada), covering education, science, environment and social themes.'
+              ]
+            },
+            {
+              number: '05',
+              title: 'Awards',
+              points: [
+                'T. N. Somashetty Award (2013-14) for the highest marks in Research Methodology and Data Analysis, Department of Studies in Education, University of Mysore.',
+                'Felicitated (2014-15) by the Alumni Association, Department of Studies in Education, University of Mysore, for clearing K-SET.'
+              ]
+            },
+            {
+              number: '06',
+              title: 'Resource Person and Institutional Responsibilities',
+              points: [
+                'Resource person for NEP panel discussions, competitive-exam coaching sessions, an awareness lecture at Christ College, Mysore (2025), and confidential works at the CAC Cell, Government of Karnataka (2026).',
+                'College roles: NAAC Coordinator (2022 till date), AQAR and AIISHE Co-ordinator, Nodal Officer for Seva Sindhu and UUCMS, Time Table In-charge and Alumni Association Secretary.'
+              ]
+            }
+          ]
+        }
       },
       {
         name: 'Sri. Sanjay Bagadekar',
@@ -2384,6 +2440,7 @@
           if (hasProfile) {
             footerAction = `
               <div class="pt-3 mt-auto border-t border-slate-200/70 flex items-center justify-between">
+                ${hasDesk ? `<span onclick="event.stopPropagation(); switchAboutTab('${f.deskTab}')" class="text-[11px] font-bold text-royal group-hover:text-gold transition-colors cursor-pointer">Principal's Desk</span>` : ''}
                 <span class="text-[11px] font-bold text-royal group-hover:text-gold transition-colors">View Biodata &amp; Achievements</span>
                 <span class="w-7 h-7 rounded-full bg-navy group-hover:bg-gold text-white group-hover:text-navy-dark flex items-center justify-center text-xs font-bold transition-colors">&rarr;</span>
               </div>
