@@ -1384,7 +1384,7 @@
           <!-- Site credit: maintained & social media by Mahi -->
           <div class="pt-4 mt-1 border-t border-white/10">
             <div class="flex items-center gap-3 justify-center">
-              <img src="img/mahi-photo.jpg" alt="Mahesha B S" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-gold-bright object-cover shrink-0">
+              <img src="img/mahi-photo.jpg" alt="Mahesha B S" onclick="openMahiPhoto()" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-gold-bright object-cover shrink-0 cursor-pointer" role="button" aria-label="Mahesha B S photo, tap to enlarge">
               <div class="text-left">
                 <p class="font-serif text-[10px] sm:text-[11px] font-bold text-gold-bright tracking-[0.18em] leading-tight">MADE BY MAHI</p>
                 <p class="font-serif text-base sm:text-lg font-bold text-white leading-tight">Mahesha B S</p>
@@ -2780,5 +2780,18 @@
     <img id="profileViewerImg" src="" alt="Profile photo" class="max-h-[80vh] max-w-[92vw] w-auto rounded-2xl shadow-2xl border-2 border-white/20 object-contain" />
   </div>
 
+  <div id="mahiPhotoView" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-[60] hidden items-center justify-center p-6" onclick="closeMahiPhoto()">
+    <img src="img/mahi-photo-lg.jpg" alt="Mahesha B S" class="max-h-[80vh] max-w-[85vw] rounded-2xl border-4 border-gold-bright shadow-2xl" />
+  </div>
+  <script>
+    function openMahiPhoto() {
+      var v = document.getElementById('mahiPhotoView');
+      v.classList.remove('hidden'); v.classList.add('flex');
+    }
+    function closeMahiPhoto() {
+      var v = document.getElementById('mahiPhotoView');
+      v.classList.add('hidden'); v.classList.remove('flex');
+    }
+  </script>
 </body>
 </html>
