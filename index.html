@@ -1561,6 +1561,7 @@
         photo: 'img/usha.jpg',
         group: 'teaching',
         deskTab: 'principal',
+        resumeUrl: 'docs/usha-resume.pdf',
         highlights: ['Ph.D. (Education)', '2 Books \u00b7 67 Articles', 'Resource Person'],
         profile: {
           institution: 'The Institute of Education Onkarmal Somani College of Education, Saraswathipuram, Mysuru',
@@ -2516,6 +2517,17 @@
 
       document.getElementById('facultyModalName').textContent = f.name;
       document.getElementById('facultyModalInstitution').textContent = f.profile.institution;
+      const resumeLink = document.getElementById('facultyModalResume');
+      if (resumeLink) {
+        if (f.resumeUrl) {
+          resumeLink.href = f.resumeUrl;
+          resumeLink.classList.remove('hidden');
+          resumeLink.classList.add('inline-flex');
+        } else {
+          resumeLink.classList.add('hidden');
+          resumeLink.classList.remove('inline-flex');
+        }
+      }
       document.getElementById('facultyModalSectionHeading').textContent = f.profile.heading;
 
       document.getElementById('facultyModalSections').innerHTML = f.profile.sections.map((sec) => `
@@ -2736,6 +2748,9 @@
         <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
           The Institute of Education Onkarmal Somani College of Education, Mysuru
         </p>
+        <a id="facultyModalResume" href="#" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-gold/60 text-navy text-xs font-bold shadow-sm hover:bg-gold/10 transition-colors">
+          📄 Full Resume
+        </a>
         <button type="button" onclick="closeFacultyModal()" class="px-5 py-2 rounded-full bg-navy hover:bg-gold hover:text-navy-dark text-white text-xs font-bold shadow transition-colors">
           Close Profile
         </button>
