@@ -1599,7 +1599,6 @@
           });
           const sc = d.settings && d.settings.showCount > 0 ? d.settings.showCount : 0;
           if (sc > 0) list = list.slice(0, sc);
-          if (!list.length) return;
           notifications.length = 0;
           list.forEach(n => {
             let dstr = n.date || '';
