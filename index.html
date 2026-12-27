@@ -2807,6 +2807,22 @@
         toggleDrawer(false);
       }
     });
+
+    // Uploaded college photos (same backend as the notices admin) join the gallery
+    async function loadServerGallery() {
+      try {
+        const r = await fetch('https://somanibed-notices.pages.dev/api/photos', { cache: 'no-store' });
+        if (!r.ok) return;
+        const d = await r.json();
+        if (d && d.ok && Array.isArray(d.photos) && d.photos.length) {
+          d.photos.forEach((p) => {
+            galleryPhotos.push({ title: p.title || 'College Photo', category: 'campus', categoryLabel: 'Campus', url: 'https://somanibed-notices.pages.dev/api/photo/' + p.id });
+          });
+          filterGallery(currentGalleryFilter);
+        }
+      } catch (e) {}
+    }
+    loadServerGallery();
   </script>
 <!-- FACULTY BIODATA / PROFILE MODAL                                         -->
   <!-- ======================================================================= -->
