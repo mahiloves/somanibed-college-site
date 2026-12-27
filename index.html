@@ -622,9 +622,9 @@
               </span>
               <span class="text-sm sm:text-base font-bold tracking-wide">New Notification</span>
             </div>
-            <span id="notifCounter" class="text-xs font-semibold text-slate-500 bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-sm">
+            <button type="button" onclick="openNotifListModal()" aria-label="View all notices" class="text-xs font-semibold text-slate-600 bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-sm hover:border-gold hover:text-navy transition-colors cursor-pointer">
               Notice 1 of 4 • Click to view details
-            </span>
+            </button>
           </div>
 
           <!-- Full-Width Pill-Shaped Ticker Bar with <<< and >>> Chevrons -->
@@ -1502,6 +1502,22 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- NOTICES LIST MODAL                                                      -->
+  <!-- ======================================================================= -->
+  <div id="notifListModal" class="fixed inset-0 bg-navy-deep/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-[viewFadeIn_0.25s_ease-out]">
+      <div class="bg-gradient-to-r from-navy-dark to-royal text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="bg-gold text-navy-dark text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">All Notices</span>
+          <span id="notifListCount" class="text-xs text-gold-soft font-medium"></span>
+        </div>
+        <button type="button" onclick="closeNotifListModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-gold flex items-center justify-center text-white">✕</button>
+      </div>
+      <div id="notifListItems" class="p-3 sm:p-4 space-y-2 max-h-[65vh] overflow-y-auto"></div>
     </div>
   </div>
 
@@ -2401,6 +2417,39 @@
       const modal = document.getElementById('notifModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+    }
+
+    function openNotifListModal() {
+      const wrap = document.getElementById('notifListItems');
+      const count = document.getElementById('notifListCount');
+      if (!wrap) return;
+      count.textContent = notifications.length + ' notices';
+      wrap.innerHTML = notifications.map((n, i) => `
+        <button type="button" onclick="openNotifFromList(${i})" class="w-full text-left p-4 rounded-2xl bg-surface border border-slate-200/80 hover:border-gold/60 transition-colors flex items-start gap-3">
+          <span class="bg-gold text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full shrink-0 mt-0.5">${n.badge}</span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-xs font-semibold text-gold">${n.date}</span>
+            <span class="block text-sm font-bold text-navy leading-snug">${n.title}</span>
+          </span>
+        </button>
+      `).join('');
+      const m = document.getElementById('notifListModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openNotifFromList(i) {
+      currentNotifIndex = i;
+      closeNotifListModal();
+      openNotificationModal();
+      restartNotifTimer();
+    }
+
+    function closeNotifListModal() {
+      const m = document.getElementById('notifListModal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
     /* -----------------------------------------------------------------------
