@@ -1588,12 +1588,29 @@
         const r = await fetch('https://somanibed-notices.pages.dev/api/notices', { cache: 'no-store' });
         if (!r.ok) return;
         const d = await r.json();
-        if (d && d.ok && Array.isArray(d.notices) && d.notices.length) {
+        if (d && d.ok && Array.isArray(d.notices)) {
+          const KN_M = ['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
+          const now = new Date();
+          const tISO = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+          let list = d.notices.filter(n => {
+            if (n.fromDate && tISO < n.fromDate) return false;
+            if (n.toDate && tISO > n.toDate) return false;
+            return true;
+          });
+          const sc = d.settings && d.settings.showCount > 0 ? d.settings.showCount : 0;
+          if (sc > 0) list = list.slice(0, sc);
+          if (!list.length) return;
           notifications.length = 0;
-          d.notices.forEach(n => {
+          list.forEach(n => {
+            let dstr = n.date || '';
+            if (!dstr && n.dateISO) {
+              const p = n.dateISO.split('-');
+              if (p.length === 3) dstr = (+p[2]) + ' ' + KN_M[(+p[1]) - 1] + ' ' + p[0];
+            }
+            if (n.time) dstr += (dstr ? ' (' : '') + n.time + (dstr ? ')' : '');
             notifications.push({
               badge: n.badge || 'NOTICE',
-              date: n.date || '',
+              date: dstr,
               short: n.short || n.title || '',
               title: n.title || '',
               body: n.body || '',
