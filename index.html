@@ -1581,6 +1581,32 @@
         actionLabel: 'Browse Campus Gallery',
         actionTarget: () => navigateTo('gallery')
       }
+    // Live notices from the admin app (Cloudflare). Falls back to the list above if unreachable.
+    async function loadServerNotices() {
+      try {
+        const r = await fetch('https://somanibed-notices.pages.dev/api/notices', { cache: 'no-store' });
+        if (!r.ok) return;
+        const d = await r.json();
+        if (d && d.ok && Array.isArray(d.notices) && d.notices.length) {
+          notifications.length = 0;
+          d.notices.forEach(n => {
+            notifications.push({
+              badge: n.badge || 'NOTICE',
+              date: n.date || '',
+              short: n.short || n.title || '',
+              title: n.title || '',
+              body: n.body || '',
+              actionLabel: n.actionLabel || '',
+              actionTarget: null
+            });
+          });
+          currentNotifIndex = 0;
+          renderNotification();
+        }
+      } catch (e) { /* offline or unreachable: keep built-in notices */ }
+    }
+    loadServerNotices();
+
     ];
 
     const facultyMembers = [
@@ -2403,11 +2429,17 @@
       document.getElementById('modalNotifBody').textContent = item.body;
 
       const actionBtn = document.getElementById('modalNotifAction');
-      actionBtn.textContent = item.actionLabel;
-      actionBtn.onclick = () => {
-        closeNotificationModal();
-        item.actionTarget();
-      };
+      if (item.actionLabel) {
+        actionBtn.style.display = '';
+        actionBtn.textContent = item.actionLabel;
+        actionBtn.onclick = () => {
+          closeNotificationModal();
+          if (item.actionTarget) item.actionTarget();
+        };
+      } else {
+        actionBtn.style.display = 'none';
+        actionBtn.onclick = null;
+      }
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
