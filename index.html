@@ -2474,12 +2474,12 @@
             <div ${clickableAttr} class="group p-5 rounded-2xl bg-surface border border-slate-200/80 flex flex-col gap-3 transition-all duration-200 ${interactiveClasses}">
               <div class="flex items-start gap-3.5">
                 ${f.photo ? `
-                  <div class="w-16 h-16 text-base rounded-xl overflow-hidden shrink-0 shadow-sm border border-gold/30 bg-gradient-to-br from-navy to-royal">
+                  <div class="w-20 h-20 text-base rounded-xl overflow-hidden shrink-0 shadow-sm border border-gold/30 bg-gradient-to-br from-navy to-royal">
                     <img onclick="event.stopPropagation(); openProfileViewer('${f.photo}', '${String(f.name).replace(/'/g, '')}')" src="${f.photo}" alt="${f.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover object-top cursor-pointer" />
                     <span style="display:none;" class="w-full h-full items-center justify-center text-gold-bright font-serif font-bold">${f.initials}</span>
                   </div>
                 ` : `
-                  <div class="w-16 h-16 text-base rounded-xl bg-gradient-to-br from-navy to-royal text-gold-bright font-serif font-bold flex items-center justify-center shrink-0 shadow-sm border border-gold/30">
+                  <div class="w-20 h-20 text-base rounded-xl bg-gradient-to-br from-navy to-royal text-gold-bright font-serif font-bold flex items-center justify-center shrink-0 shadow-sm border border-gold/30">
                     ${f.initials}
                   </div>
                 `}
