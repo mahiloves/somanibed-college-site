@@ -436,5 +436,11 @@ window.GALLERY_PHOTOS = [
     "category": "cultural",
     "categoryLabel": "Cultural & Events",
     "url": "img/gallery/22-school-resume-kps-mg-koppal.jpg"
+  },
+  {
+    "title": "ಕುವೆಂಪು",
+    "category": "campus",
+    "categoryLabel": "Campus",
+    "url": "img/gallery/62-ಕುವೆಂಪು.jpg"
   }
 ];
