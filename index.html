@@ -1815,6 +1815,16 @@
     ];
 
     const galleryPhotos = (window.GALLERY_PHOTOS || []);
+    const galDateKey = (t) => {
+      t = t || '';
+      let m = /(\d{1,2})[-/](\d{1,2})[-/](\d{4})/.exec(t);
+      if (m) return (+m[3]) * 10000 + (+m[2]) * 100 + (+m[1]);
+      const mo = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+      m = /(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})/.exec(t);
+      if (m && mo[m[2].slice(0,3).toLowerCase()]) return (+m[3]) * 10000 + mo[m[2].slice(0,3).toLowerCase()] * 100 + (+m[1]);
+      return 0;
+    };
+    galleryPhotos.sort((a, b) => galDateKey(b.title || '') - galDateKey(a.title || ''));
 
     /* -----------------------------------------------------------------------
      * 2. APPLICATION STATE
