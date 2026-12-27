@@ -2720,11 +2720,13 @@
               <span class="opacity-0 group-hover:opacity-100 bg-white/90 text-navy text-xs font-bold px-3.5 py-1.5 rounded-full shadow transition-opacity">View Photo</span>
             </div>
           </div>
-          <div class="p-4">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-gold">${item.categoryLabel}</p>
-            <h4 class="font-semibold text-sm text-navy mt-0.5 line-clamp-2">${gname}</h4>
-            ${item.yt ? `<span style="display:inline-flex;align-items:center;gap:4px;margin-top:7px;color:#c22626;font-weight:700;font-size:11px;cursor:pointer" data-yt="${String(item.yt).replace(/"/g,'&quot;')}" onclick="event.stopPropagation();window.open(this.getAttribute('data-yt'),'_blank')">\u25b6 Watch Video</span>` : ''}
-            ${gdate ? `<p class="text-[11px] text-slate-500 mt-0.5">${gdate}</p>` : ''}
+          <div class="p-4 flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-gold">${item.categoryLabel}</p>
+              <h4 class="font-semibold text-sm text-navy mt-0.5 line-clamp-2">${gname}</h4>
+              ${gdate ? `<p class="text-[11px] text-slate-500 mt-0.5">${gdate}</p>` : ''}
+            </div>
+            ${item.yt ? `<span style="display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;cursor:pointer;margin-top:2px" data-yt="${String(item.yt).replace(/"/g,'&quot;')}" onclick="event.stopPropagation();window.open(this.getAttribute('data-yt'),'_blank')"><svg width="30" height="21" viewBox="0 0 34 24" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="24" rx="6" fill="#FF0000"/><path d="M13.5 7.5v9l8-4.5z" fill="#fff"/></svg><span style="font-size:9px;font-weight:700;color:#c22626;white-space:nowrap">Watch Now</span></span>` : ''}
           </div>
         </button>
       `;
