@@ -2815,9 +2815,13 @@
         if (!r.ok) return;
         const d = await r.json();
         if (d && d.ok && Array.isArray(d.photos) && d.photos.length) {
-          d.photos.forEach((p) => {
-            galleryPhotos.push({ title: p.title || 'College Photo', category: 'campus', categoryLabel: 'Campus', url: 'https://somanibed-notices.pages.dev/api/photo/' + p.id });
-          });
+          const added = d.photos.map((p) => ({
+            title: p.title || new Date(p.ts).toLocaleDateString('en-GB'),
+            category: 'campus',
+            categoryLabel: 'Campus',
+            url: 'https://somanibed-notices.pages.dev/api/photo/' + p.id
+          }));
+          galleryPhotos.unshift(...added);
           filterGallery(currentGalleryFilter);
         }
       } catch (e) {}
