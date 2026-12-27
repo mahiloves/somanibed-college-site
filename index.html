@@ -1581,6 +1581,7 @@
         actionLabel: 'Browse Campus Gallery',
         actionTarget: () => navigateTo('gallery')
       }
+    ];
     // Live notices from the admin app (Cloudflare). Falls back to the list above if unreachable.
     async function loadServerNotices() {
       try {
@@ -1606,8 +1607,6 @@
       } catch (e) { /* offline or unreachable: keep built-in notices */ }
     }
     loadServerNotices();
-
-    ];
 
     const facultyMembers = [
       {
