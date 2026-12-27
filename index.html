@@ -2839,13 +2839,17 @@
         if (!r.ok) return;
         const d = await r.json();
         if (d && d.ok && Array.isArray(d.photos) && d.photos.length) {
-          const added = d.photos.map((p) => ({
-            title: p.title || new Date(p.ts).toLocaleDateString('en-GB'),
-            category: 'campus',
-            categoryLabel: 'Campus',
-            url: 'https://somanibed-notices.pages.dev/api/photo/' + p.id,
-            ts: p.ts
-          }));
+          const SCAT = { campus: ['campus', 'Campus'], cultural: ['cultural', 'Cultural &amp; Events'], classroom: ['classroom', 'Classroom &amp; Workshops'] };
+          const added = d.photos.map((p) => {
+            const cm = SCAT[p.cat] || SCAT.campus;
+            return {
+              title: p.title || new Date(p.ts).toLocaleDateString('en-GB'),
+              category: cm[0],
+              categoryLabel: cm[1],
+              url: 'https://somanibed-notices.pages.dev/api/photo/' + p.id,
+              ts: p.ts
+            };
+          });
           galleryPhotos.push(...added);
           galleryPhotos.sort((a, b) => galleryDateKey(b.title, b.ts) - galleryDateKey(a.title, a.ts));
           filterGallery(currentGalleryFilter);
