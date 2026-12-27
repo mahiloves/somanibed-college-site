@@ -2818,7 +2818,7 @@
         const mo = months[m[2].toLowerCase()];
         if (mo !== undefined) return new Date(+m[3], mo, +m[1]).getTime();
       }
-      return ts || 8640000000000000;
+      return ts || 0;
     }
     async function loadServerGallery() {
       try {
@@ -2834,12 +2834,12 @@
             ts: p.ts
           }));
           galleryPhotos.push(...added);
-          galleryPhotos.sort((a, b) => galleryDateKey(a.title, a.ts) - galleryDateKey(b.title, b.ts));
+          galleryPhotos.sort((a, b) => galleryDateKey(b.title, b.ts) - galleryDateKey(a.title, a.ts));
           filterGallery(currentGalleryFilter);
         }
       } catch (e) {}
     }
-    galleryPhotos.sort((a, b) => galleryDateKey(a.title, a.ts) - galleryDateKey(b.title, b.ts));
+    galleryPhotos.sort((a, b) => galleryDateKey(b.title, b.ts) - galleryDateKey(a.title, a.ts));
     loadServerGallery();
   </script>
 <!-- FACULTY BIODATA / PROFILE MODAL                                         -->
