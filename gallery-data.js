@@ -436,5 +436,11 @@ window.GALLERY_PHOTOS = [
     "category": "cultural",
     "categoryLabel": "Cultural & Events",
     "url": "img/gallery/22-school-resume-kps-mg-koppal.jpg"
+  },
+  {
+    "title": "ಅಣ್ಣತಮ್ಮ · 27-12-2026",
+    "category": "campus",
+    "categoryLabel": "Campus",
+    "url": "img/gallery/62-ಅಣ್ಣತಮ್ಮ-27-12-2026.jpg"
   }
 ];
