@@ -1139,9 +1139,10 @@
 
           <!-- Category Filter Pills -->
           <div class="flex flex-wrap gap-2 pt-5" id="galleryFilters">
-            <button type="button" data-filter="all" onclick="filterGallery('all')" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">All Photos</button>
-            <button type="button" data-filter="classroom" onclick="filterGallery('classroom')" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Classroom &amp; Workshops</button>
-            <button type="button" data-filter="cultural" onclick="filterGallery('cultural')" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">Cultural &amp; Events</button>
+            <button type="button" data-filter="all" onclick="filterGallery('all')" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all">ಎಲ್ಲಾ</button>
+            <button type="button" data-filter="classroom" onclick="filterGallery('classroom')" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all">ತರಗತಿ</button>
+            <button type="button" data-filter="cultural" onclick="filterGallery('cultural')" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all">ಕಾರ್ಯಕ್ರಮ</button>
+            <button type="button" id="galleryAdminBtn" onclick="galleryUnlock()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-400 border border-slate-200 hover:bg-gold-pale hover:text-navy transition-all">🔐 ಅಡ್ಮಿನ್</button>
           </div>
         </div>
 
@@ -2685,18 +2686,14 @@
       document.querySelectorAll('.gallery-filter-btn').forEach((btn) => {
         const active = btn.getAttribute('data-filter') === category;
         btn.className = active
-          ? 'gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow transition-all'
-          : 'gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-surface text-navy hover:bg-gold-pale border border-slate-200 transition-all';
+          ? 'gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy text-white shadow transition-all'
+          : 'gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface text-navy hover:bg-gold-pale border border-slate-200 transition-all';
       });
 
       const grid = document.getElementById('galleryGrid');
       if (!grid) return;
-      grid.innerHTML = filteredGalleryList.map((item, idx) => `
-        <button
-          type="button"
-          onclick="openLightbox(${idx})"
-          class="group text-left bg-white rounded-2xl overflow-hidden shadow-card border border-slate-200/80 hover:-translate-y-1 transition-all duration-300"
-        >
+      grid.innerHTML = filteredGalleryList.map((item, idx) => {
+        const inner = `
           <div class="aspect-[4/3] overflow-hidden bg-slate-100 relative">
             <img
               src="${item.url}"
@@ -2712,9 +2709,26 @@
             <p class="text-[10px] font-bold uppercase tracking-wider text-gold">${item.categoryLabel}</p>
             <h4 class="font-semibold text-sm text-navy mt-0.5 line-clamp-2">${item.title.split(' · ')[0]}</h4>
             ${item.title.includes(' · ') ? `<p class="text-[11px] text-slate-500 mt-0.5">${item.title.split(' · ').slice(1).join(' · ')}</p>` : ''}
-          </div>
+          </div>`;
+        if (item.pid && galleryAdmin) {
+          return `
+          <div class="bg-white rounded-2xl overflow-hidden shadow-card border border-slate-200/80">
+            <button type="button" onclick="openLightbox(${idx})" class="group block w-full text-left">${inner}</button>
+            <div class="px-3 pb-3 -mt-1 flex gap-2">
+              <button type="button" onclick="galleryEditPhoto('${item.pid}')" class="flex-1 rounded-lg text-[11px] font-bold py-1.5 bg-blue-50 text-blue-700 border border-blue-200">✏️ ಎಡಿಟ್</button>
+              <button type="button" onclick="galleryDelPhoto('${item.pid}')" class="flex-1 rounded-lg text-[11px] font-bold py-1.5 bg-red-50 text-red-700 border border-red-200">🗑️ ಅಳಿಸಿ</button>
+            </div>
+          </div>`;
+        }
+        return `
+        <button
+          type="button"
+          onclick="openLightbox(${idx})"
+          class="group text-left bg-white rounded-2xl overflow-hidden shadow-card border border-slate-200/80 hover:-translate-y-1 transition-all duration-300"
+        >${inner}
         </button>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function openProfileViewer(src, alt) {
@@ -2831,7 +2845,7 @@
             category: 'campus',
             categoryLabel: 'Campus',
             url: 'https://somanibed-notices.pages.dev/api/photo/' + p.id,
-            ts: p.ts
+            ts: p.ts, pid: p.id
           }));
           galleryPhotos.push(...added);
           galleryPhotos.sort((a, b) => galleryDateKey(b.title, b.ts) - galleryDateKey(a.title, a.ts));
@@ -2840,6 +2854,61 @@
       } catch (e) {}
     }
     galleryPhotos.sort((a, b) => galleryDateKey(b.title, b.ts) - galleryDateKey(a.title, a.ts));
+    // Gallery admin mode: unlock with the admin password to edit/delete uploaded photos
+    var galleryAdmin = false;
+    const GALLERY_PASS = 'Somani#Notice1955';
+    const GALLERY_API = 'https://somanibed-notices.pages.dev';
+    async function galleryApi(body) {
+      const r = await fetch(GALLERY_API + '/api/notices', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ pass: GALLERY_PASS }, body)) });
+      return r.json();
+    }
+    function galleryUnlock() {
+      if (galleryAdmin) return;
+      const p = prompt('\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0ca8\u0ccd \u0caa\u0cbe\u0cb8\u0ccd\u200c\u0cb5\u0cb0\u0ccd\u0ca1\u0ccd \u0cb9\u0cbe\u0c95\u0cbf:');
+      if (p === null) return;
+      if (p === GALLERY_PASS) {
+        galleryAdmin = true;
+        const b = document.getElementById('galleryAdminBtn');
+        if (b) b.textContent = '\U0001F513 \u0c8e\u0ca1\u0cbf\u0c9f\u0ccd/\u0c85\u0cb3\u0cbf\u0cb8\u0cbf \u0c86\u0ca8\u0ccd';
+        filterGallery(currentGalleryFilter);
+      } else {
+        alert('\u0ca4\u0caa\u0ccd\u0caa\u0cc1 \u0caa\u0cbe\u0cb8\u0ccd\u200c\u0cb5\u0cb0\u0ccd\u0ca1\u0ccd');
+      }
+    }
+    async function galleryDelPhoto(pid) {
+      if (!confirm('\u0c88 \u0cab\u0ccb\u0c9f\u0cbf\u0ca8\u0ccd\u0ca8\u0cc1 \u0c85\u0cb3\u0cbf\u0cb8\u0cac\u0cc7\u0c95\u0cbe?')) return;
+      try {
+        const d = await galleryApi({ action: 'photo_del', id: pid });
+        if (d && d.ok) {
+          const ix = galleryPhotos.findIndex((x) => x.pid === pid);
+          if (ix >= 0) galleryPhotos.splice(ix, 1);
+          filterGallery(currentGalleryFilter);
+          alert('\u0c85\u0cb3\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0ca6\u0cc6 \u2705');
+        } else alert('\u0c86\u0c97\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2, \u0cae\u0ca4\u0ccd\u0ca4\u0cc6 \u0caa\u0ccd\u0cb0\u0caf\u0ca4\u0ccd\u0ca8\u0cbf\u0cb8\u0cbf');
+      } catch (e) { alert('\u0c86\u0c97\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2, \u0cae\u0ca4\u0ccd\u0ca4\u0cc6 \u0caa\u0ccd\u0cb0\u0caf\u0ca4\u0ccd\u0ca8\u0cbf\u0cb8\u0cbf'); }
+    }
+    async function galleryEditPhoto(pid) {
+      const it = galleryPhotos.find((x) => x.pid === pid);
+      if (!it) return;
+      const m = /(.+?)\s*(\d{1,2})-(\d{1,2})-(\d{4})\s*$/.exec(it.title || '');
+      const defName = m ? m[1] : (it.title || '');
+      const defDate = m ? ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2) + '-' + m[4] : '';
+      const nm = prompt('\u0cab\u0ccb\u0c9f\u0cbf\u0ca8 \u0cb9\u0cc6\u0cb8\u0cb0\u0cc1 (\u0c96\u0cbe\u0cb2\u0cbf \u0cac\u0cbf\u0c9f\u0ccd\u0c9f\u0cb0\u0cc6 \u0ca6\u0cbf\u0ca8\u0cbe\u0c82\u0c95 \u0cae\u0cbe\u0ca4\u0ccd\u0cb0):', defName);
+      if (nm === null) return;
+      const dt = prompt('\u0ca6\u0cbf\u0ca8\u0cbe\u0c82\u0c95 (dd-mm-yyyy):', defDate);
+      if (dt === null) return;
+      const mm = dt.trim().match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+      if (!mm) { alert('\u0ca6\u0cbf\u0ca8\u0cbe\u0c82\u0c95 dd-mm-yyyy \u0cb9\u0cbe\u0c97\u0cc6 \u0cac\u0cb0\u0cc6\u0cb8\u0cbf'); return; }
+      const title = (nm.trim() ? nm.trim() + ' ' : '') + ('0' + mm[1]).slice(-2) + '-' + ('0' + mm[2]).slice(-2) + '-' + mm[3];
+      try {
+        const d = await galleryApi({ action: 'photo_edit', id: pid, title: title });
+        if (d && d.ok) {
+          it.title = title;
+          filterGallery(currentGalleryFilter);
+          alert('\u0cac\u0ca6\u0cb2\u0cbe\u0caf\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0ca6\u0cc6 \u2705');
+        } else alert('\u0c86\u0c97\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2, \u0cae\u0ca4\u0ccd\u0ca4\u0cc6 \u0caa\u0ccd\u0cb0\u0caf\u0ca4\u0ccd\u0ca8\u0cbf\u0cb8\u0cbf');
+      } catch (e) { alert('\u0c86\u0c97\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2, \u0cae\u0ca4\u0ccd\u0ca4\u0cc6 \u0caa\u0ccd\u0cb0\u0caf\u0ca4\u0ccd\u0ca8\u0cbf\u0cb8\u0cbf'); }
+    }
     loadServerGallery();
   </script>
 <!-- FACULTY BIODATA / PROFILE MODAL                                         -->
