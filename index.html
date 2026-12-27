@@ -2678,6 +2678,12 @@
       document.body.style.overflow = '';
     }
 
+    function galleryTitleParts(title) {
+      const m = /^(.*?)\s*(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})\s*$/.exec(title || '');
+      if (!m || !(m[1] || '').trim()) return null;
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      return { name: m[1].replace(/[\u00b7\u2022]\s*$/, '').trim(), date: (+m[2]) + ' ' + months[+m[3] - 1] + ' ' + m[4] };
+    }
     function filterGallery(category) {
       currentGalleryFilter = category;
       filteredGalleryList = category === 'all'
@@ -2693,7 +2699,11 @@
 
       const grid = document.getElementById('galleryGrid');
       if (!grid) return;
-      grid.innerHTML = filteredGalleryList.map((item, idx) => `
+      grid.innerHTML = filteredGalleryList.map((item, idx) => {
+        const gp = galleryTitleParts(item.title);
+        const gname = gp ? gp.name : item.title.split(' \u00b7 ')[0];
+        const gdate = gp ? gp.date : (item.title.includes(' \u00b7 ') ? item.title.split(' \u00b7 ').slice(1).join(' \u00b7 ') : '');
+        return `
         <button
           type="button"
           onclick="openLightbox(${idx})"
@@ -2712,11 +2722,12 @@
           </div>
           <div class="p-4">
             <p class="text-[10px] font-bold uppercase tracking-wider text-gold">${item.categoryLabel}</p>
-            <h4 class="font-semibold text-sm text-navy mt-0.5 line-clamp-2">${item.title.split(' · ')[0]}</h4>
-            ${item.title.includes(' · ') ? `<p class="text-[11px] text-slate-500 mt-0.5">${item.title.split(' · ').slice(1).join(' · ')}</p>` : ''}
+            <h4 class="font-semibold text-sm text-navy mt-0.5 line-clamp-2">${gname}</h4>
+            ${gdate ? `<p class="text-[11px] text-slate-500 mt-0.5">${gdate}</p>` : ''}
           </div>
         </button>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function openProfileViewer(src, alt) {
