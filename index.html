@@ -1582,6 +1582,7 @@
         actionTarget: () => navigateTo('gallery')
       }
     ];
+    const builtinActions = notifications.map(n => ({ title: n.title, actionLabel: n.actionLabel, actionTarget: n.actionTarget }));
     // Live notices from the admin app (Cloudflare). Falls back to the list above if unreachable.
     async function loadServerNotices() {
       try {
@@ -1607,14 +1608,15 @@
               if (p.length === 3) dstr = (+p[2]) + ' ' + KN_M[(+p[1]) - 1] + ' ' + p[0];
             }
             if (n.time) dstr += (dstr ? ' (' : '') + n.time + (dstr ? ')' : '');
+            const bb = builtinActions.find(b => b.title === (n.title || '').trim());
             notifications.push({
               badge: n.badge || 'NOTICE',
               date: dstr,
               short: n.short || n.title || '',
               title: n.title || '',
               body: n.body || '',
-              actionLabel: n.actionLabel || '',
-              actionTarget: null
+              actionLabel: bb ? bb.actionLabel : '',
+              actionTarget: bb ? bb.actionTarget : null
             });
           });
           currentNotifIndex = 0;
